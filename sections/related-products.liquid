@@ -1,0 +1,57 @@
+{% comment %}
+  Section Produits associés pour la fiche produit
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Related Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Vous pourriez aussi aimer"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Nombre de produits",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related Products"
+    }
+  ]
+}
+{% endschema %}
+
+{% assign related_collection = product.collections.first %}
+{% if related_collection == blank %}
+  {% assign related_collection = collections.all %}
+{% endif %}
+
+<section class="related-products-section">
+  <div class="container">
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <div class="product-grid">
+      {% for related_product in related_collection.products limit: section.settings.products_count %}
+        {% unless related_product.id == product.id %}
+          {% render 'product-card', product: related_product %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .related-products-section {
+    padding: 4rem 0;
+    background: white;
+  }
+</style>
+

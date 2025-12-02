@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - CBD Relax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342'
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Lato', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-anthracite bg-offwhite">
+    <!-- Trust Bar -->
+    <div class="bg-darkgreen text-white py-2 text-center text-xs md:text-sm font-semibold">
+        <div class="container mx-auto px-4">
+            <span>🚚 Livraison point relais offerte dès 60€</span>
+            <span class="hidden md:inline-block mx-4">|</span>
+            <span class="hidden md:inline-block">✅ 1g d'échantillon dans chaque commande !</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-sage">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2 hover:opacity-80 transition duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading text-2xl md:text-3xl font-bold text-darkgreen">CBD Relax</span>
+                </a>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="header-cart-count" class="absolute -top-2 -right-2 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Page -->
+    <div class="container mx-auto px-4 py-12">
+        <h1 class="font-heading text-4xl font-bold text-darkgreen mb-8">Mon panier</h1>
+
+        <div id="cart-empty" class="hidden text-center py-16">
+            <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+            <p class="text-xl text-gray-600 mb-6">Votre panier est vide</p>
+            <a href="/collection" class="inline-block bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-heading font-bold px-8 py-4 rounded-xl transition duration-300 shadow-lg transform hover:scale-105">
+                Découvrir nos produits
+            </a>
+        </div>
+
+        <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Cart Items -->
+            <div class="lg:col-span-2 space-y-4" id="cart-items">
+                <!-- Items chargés dynamiquement -->
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl p-6 shadow-md sticky top-24">
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-6">Résumé</h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between text-gray-700">
+                            <span>Sous-total</span>
+                            <span id="subtotal" class="font-semibold">0,00€</span>
+                        </div>
+                        <div class="flex justify-between text-gray-700">
+                            <span>Livraison</span>
+                            <span id="shipping" class="text-sage font-semibold">Gratuite</span>
+                        </div>
+                        <div id="free-shipping-message" class="hidden bg-sage/20 text-sage text-sm p-3 rounded-lg">
+                            <i class="fas fa-gift mr-2"></i>
+                            Ajoutez <span id="missing-amount"></span> pour la livraison gratuite !
+                        </div>
+                        <div class="border-t-2 border-gray-200 pt-4 flex justify-between">
+                            <span class="font-heading font-bold text-darkgreen text-lg">Total</span>
+                            <span id="total" class="font-heading text-3xl font-bold text-darkgreen">0,00€</span>
+                        </div>
+                    </div>
+
+                    <a href="/checkout" id="checkout-btn" class="block w-full bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-heading font-bold py-4 px-8 rounded-xl transition duration-300 shadow-lg text-center mb-4 transform hover:scale-105">
+                        Passer la commande
+                    </a>
+
+                    <div class="space-y-3 text-sm text-gray-700">
+                        <div class="flex items-center">
+                            <i class="fas fa-truck text-sage mr-3"></i>
+                            <span>Livraison gratuite dès 60€</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt text-sage mr-3"></i>
+                            <span>Paiement sécurisé</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-undo text-sage mr-3"></i>
+                            <span>Satisfait ou remboursé</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-anthracite text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© 2024 CBD Relax. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/cart.js"></script>
+    <script>
+        // Le panier est maintenant géré par cartManager (cart.js)
+        // Cette logique est conservée comme fallback
+        let cartItems = (typeof cartManager !== 'undefined' && cartManager) ? cartManager.getItems() : [
+            {
+                id: 1,
+                name: "Huile CBD 10% - 10ml",
+                price: 29.99,
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=200&h=200&fit=crop",
+                quantity: 1
+            },
+            {
+                id: 2,
+                name: "Fleur CBD Amnesia",
+                price: 24.90,
+                image: "https://images.unsplash.com/photo-1612828786441-b6f1f2e3e0e1?w=200&h=200&fit=crop",
+                quantity: 1
+            }
+        ];
+
+        const FREE_SHIPPING_THRESHOLD = 60;
+
+        // Fonction pour formater le prix
+        function formatPrice(price) {
+            return price.toFixed(2).replace('.', ',') + '€';
+        }
+
+        // Fonction pour calculer les totaux
+        function calculateTotals() {
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 5.99;
+            const total = subtotal + shipping;
+
+            // Mettre à jour l'affichage
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('total').textContent = formatPrice(total);
+            
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                document.getElementById('shipping').textContent = 'Gratuite';
+                document.getElementById('shipping').className = 'text-sage font-semibold';
+                document.getElementById('free-shipping-message').classList.add('hidden');
+            } else {
+                document.getElementById('shipping').textContent = formatPrice(shipping);
+                document.getElementById('shipping').className = 'text-gray-700 font-semibold';
+                const missing = FREE_SHIPPING_THRESHOLD - subtotal;
+                document.getElementById('missing-amount').textContent = formatPrice(missing);
+                document.getElementById('free-shipping-message').classList.remove('hidden');
+            }
+
+            // Mettre à jour le compteur du header
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('header-cart-count');
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.style.display = 'flex';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+
+        // Fonction pour mettre à jour la quantité
+        function updateQuantity(productId, change) {
+            if (typeof cartManager !== 'undefined' && cartManager) {
+                const item = cartManager.getItems().find(i => i.id === productId);
+                if (item) {
+                    const newQuantity = Math.max(1, item.quantity + change);
+                    cartManager.updateQuantity(productId, newQuantity);
+                }
+            } else {
+                const item = cartItems.find(i => i.id === productId);
+                if (item) {
+                    item.quantity = Math.max(1, item.quantity + change);
+                    renderCart();
+                    calculateTotals();
+                }
+            }
+        }
+
+        // Fonction pour supprimer un article
+        function removeItem(productId) {
+            if (typeof cartManager !== 'undefined' && cartManager) {
+                cartManager.removeFromCart(productId);
+            } else {
+                cartItems = cartItems.filter(item => item.id !== productId);
+                renderCart();
+                calculateTotals();
+            }
+        }
+
+        // Fonction pour rendre le panier
+        function renderCart() {
+            // Utiliser cartManager si disponible
+            if (typeof cartManager !== 'undefined') {
+                cartManager.renderCartPage();
+                return;
+            }
+            
+            // Fallback pour l'ancienne logique
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartEmpty = document.getElementById('cart-empty');
+            const cartContent = document.getElementById('cart-content');
+
+            if (cartItems.length === 0) {
+                cartEmpty.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                return;
+            }
+
+            cartEmpty.classList.add('hidden');
+            cartContent.classList.remove('hidden');
+
+            cartItemsContainer.innerHTML = cartItems.map(item => {
+                const productUrl = item.slug ? `/products/${item.slug}` : (item.id ? `/products/${item.id}` : '#');
+                return `
+                <div class="bg-white rounded-2xl p-6 shadow-md border-2 border-transparent hover:border-sage transition duration-300" data-product-id="${item.id}">
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <a href="${productUrl}" class="flex-shrink-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-full sm:w-32 h-32 object-cover rounded-xl hover:opacity-80 transition cursor-pointer">
+                        </a>
+                        <div class="flex-1">
+                            <a href="${productUrl}" class="block hover:text-sage transition">
+                                <h3 class="font-heading text-xl font-bold text-darkgreen mb-2">${item.name}</h3>
+                            </a>
+                            <p class="text-gray-700 text-sm mb-4 font-medium">Produit premium de qualité supérieure</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <button onclick="updateQuantity(${item.id}, -1)" class="w-10 h-10 bg-offwhite hover:bg-beige rounded-lg font-bold text-lg transition duration-300 transform hover:scale-110">-</a>
+                                    <span class="font-bold text-lg w-8 text-center" id="qty-${item.id}">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, 1)" class="w-10 h-10 bg-offwhite hover:bg-beige rounded-lg font-bold text-lg transition duration-300 transform hover:scale-110">+</a>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-heading text-xl font-bold text-darkgreen" id="price-${item.id}">${formatPrice(item.price * item.quantity)}</p>
+                                    <p class="text-sm text-gray-500">${formatPrice(item.price)} / unité</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${item.id})" class="text-gray-400 hover:text-red-500 transition duration-300 transform hover:scale-110 self-start">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Initialisation
+        if (typeof cartManager !== 'undefined' && cartManager) {
+            // Utiliser le nouveau système de panier
+            cartManager.renderCartPage();
+        } else {
+            // Fallback pour l'ancienne logique
+            renderCart();
+            calculateTotals();
+        }
+    </script>
+</body>
+</html>

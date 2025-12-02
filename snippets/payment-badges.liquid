@@ -1,0 +1,167 @@
+{% comment %}
+  Snippet pour afficher les badges de paiement acceptés
+  À utiliser dans : footer, product page, checkout, cart
+{% endcomment %}
+
+<div class="payment-methods-section">
+  <h3 class="payment-methods-title">Modes de paiement acceptés</h3>
+  <div class="payment-icons-container">
+    
+    {% comment %} Cartes bancaires {% endcomment %}
+    {% if shop.enabled_payment_types contains 'visa' %}
+      <div class="payment-icon" title="Visa">
+        <svg width="50" height="32" viewBox="0 0 50 32" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#1434CB"/>
+          <text x="25" y="20" font-family="Arial" font-size="12" font-weight="bold" fill="white" text-anchor="middle">VISA>
+        </svg>
+      </div>
+    {% endif %}
+    
+    {% if shop.enabled_payment_types contains 'master' %}
+      <div class="payment-icon" title="Mastercard">
+        <svg width="50" height="32" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#EB001B"/>
+          <circle cx="18" cy="16" r="8" fill="#FF5F00"/>
+          <circle cx="32" cy="16" r="8" fill="#F79E1B"/>
+        </svg>
+      </div>
+    {% endif %}
+    
+    {% if shop.enabled_payment_types contains 'american_express' %}
+      <div class="payment-icon" title="American Express">
+        <svg width="50" height="32" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#006FCF"/>
+          <text x="25" y="20" font-family="Arial" font-size="10" font-weight="bold" fill="white" text-anchor="middle">AMEX>
+        </svg>
+      </div>
+    {% endif %}
+    
+    {% comment %} PayPal {% endcomment %}
+    {% if shop.enabled_payment_types contains 'paypal' %}
+      <div class="payment-icon paypal-icon" title="PayPal">
+        <svg width="50" height="32" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#003087"/>
+          <text x="25" y="20" font-family="Arial" font-size="10" font-weight="bold" fill="white" text-anchor="middle">PayPal>
+        </svg>
+      </div>
+    {% endif %}
+    
+    {% comment %} Oney {% endcomment %}
+    {% if shop.enabled_payment_types contains 'oney' or shop.metafields.custom.oney_enabled %}
+      <div class="payment-icon oney-icon" title="Paiement en 3x sans frais avec Oney">
+        <svg width="50" height="32" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#00A859"/>
+          <text x="25" y="18" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">3x</text>
+          <text x="25" y="26" font-family="Arial" font-size="6" fill="white" text-anchor="middle">sans frais>
+        </svg>
+      </div>
+    {% endif %}
+    
+    {% comment %} Klarna {% endcomment %}
+    {% if shop.enabled_payment_types contains 'klarna' or shop.metafields.custom.klarna_enabled %}
+      <div class="payment-icon klarna-icon" title="Paiement en plusieurs fois avec Klarna">
+        <svg width="50" height="32" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#FFB3C7"/>
+          <text x="25" y="20" font-family="Arial" font-size="9" font-weight="bold" fill="#0A0E27" text-anchor="middle">Klarna>
+        </svg>
+      </div>
+    {% endif %}
+    
+    {% comment %} Shopify Payments {% endcomment %}
+    {% if shop.enabled_payment_types contains 'shopify_pay' %}
+      <div class="payment-icon shopify-pay-icon" title="Shopify Pay">
+        <svg width="50" height="32" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="32" rx="4" fill="#95BF47"/>
+          <text x="25" y="20" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">Shopify>
+        </svg>
+      </div>
+    {% endif %}
+    
+  </div>
+  
+  {% comment %} Message de sécurité {% endcomment %}
+  <p class="payment-security-message">
+    <i class="fas fa-shield-alt"></i>
+    Paiement sécurisé SSL 256 bits
+  </p>
+</div>
+
+<style>
+  .payment-methods-section {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 2px solid rgba(155, 191, 138, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  
+  .payment-methods-title {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-darkgreen);
+    margin-bottom: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .payment-icons-container {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  
+  .payment-icon {
+    height: 32px;
+    width: auto;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+  
+  .payment-icon:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .payment-icon svg {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+  
+  .payment-security-message {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6B7280;
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .payment-security-message i {
+    color: #9BBF8A;
+  }
+  
+  @media (max-width: 640px) {
+    .payment-icons-container {
+      gap: 0.5rem;
+    }
+    
+    .payment-icon {
+      height: 28px;
+    }
+  }
+</style>
+

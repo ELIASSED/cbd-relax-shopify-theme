@@ -1,0 +1,29 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Étiquettes : {{ tags }}",
+      "page": "Page {{ page }}"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Aller au contenu",
+    "refresh_page": "Actualiser la page",
+    "link_messages": {
+      "new_window": "s'ouvre dans un nouvel onglet"
+    }
+  },
+  "sections": {
+    "cart": {
+      "cart_error": "Une erreur est survenue lors de l'ajout au panier",
+      "cart_quantity_error_html": "Vous ne pouvez ajouter que {{ quantity }} de ce produit à votre panier"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Rupture de stock",
+      "unavailable": "Indisponible"
+    }
+  }
+}
+

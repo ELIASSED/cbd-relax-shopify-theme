@@ -1,0 +1,41 @@
+{% comment %}
+  Template de la page panier
+  Affiche les produits, upsell et CTA clair
+{% endcomment %}
+
+<div class="cart-page">
+  <div class="container">
+    <h1 class="cart-title">Mon panier</h1>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-layout">
+        <!-- Liste des produits -->
+        <div class="cart-items">
+          <form action="{{ routes.cart_url }}" method="post" id="cart-form">
+            {% for item in cart.items %}
+              {% render 'cart-item', item: item %}
+            {% endfor %}
+          </form>
+        </div>
+
+        <!-- Résumé et checkout -->
+        <aside class="cart-summary">
+          {% render 'cart-summary' %}
+        </aside>
+      </div>
+
+      <!-- Upsell : Produits fréquemment achetés ensemble -->
+      <div class="cart-upsell">
+        {% section 'cart-upsell' %}
+      </div>
+    {% else %}
+      <div class="cart-empty">
+        <p>Votre panier est vide.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn-primary">
+          Découvrir nos produits
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+

@@ -1,0 +1,105 @@
+{% comment %}
+  Résumé du panier avec total et checkout
+{% endcomment %}
+
+<div class="cart-summary-wrapper">
+  <h3 class="summary-title">Résumé</h3>
+
+  <div class="summary-line">
+    <span>Sous-total</span>
+    <span>{{ cart.total_price | money }}</span>
+  </div>
+
+  <div class="summary-line">
+    <span>Livraison</span>
+    <span>
+      {% if cart.total_price >= 5000 %}
+        Gratuite
+      {% else %}
+        Calculée à l'étape suivante
+      {% endif %}
+    </span>
+  </div>
+
+  <div class="summary-total">
+    <span>Total</span>
+    <span>{{ cart.total_price | money }}</span>
+  </div>
+
+  {% if cart.total_price < 5000 %}
+    <p class="summary-free-shipping">
+      Ajoutez {{ 5000 | minus: cart.total_price | money }} pour la livraison gratuite
+    </p>
+  {% endif %}
+
+  <a href="{{ routes.cart_url }}" class="btn-secondary" style="width: 100%; margin-bottom: 1rem;">
+    Mettre à jour le panier
+  </a>
+
+  <a href="/checkout" class="btn-primary" style="width: 100%;">
+    Passer la commande
+  </a>
+
+  <div class="summary-security">
+    <p>🔒 Paiement sécurisé</p>
+    <p>✓ Satisfait ou remboursé</p>
+  </div>
+</div>
+
+<style>
+  .cart-summary-wrapper {
+    background: var(--color-secondary);
+    padding: 2rem;
+    border-radius: 8px;
+    position: sticky;
+    top: 120px;
+  }
+
+  .summary-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: #666;
+  }
+
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #e0e0e0;
+  }
+
+  .summary-free-shipping {
+    background: var(--color-accent);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 4px;
+    text-align: center;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .summary-security {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e0e0e0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .summary-security p {
+    margin-bottom: 0.5rem;
+  }
+</style>
+

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - CBD Relax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/cart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342'
+                    },
+                    fontFamily: {
+                        heading: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-anthracite bg-offwhite">
+    <!-- Trust Bar -->
+    <div class="bg-darkgreen text-white py-2 text-center text-xs md:text-sm font-semibold">
+        <div class="container mx-auto px-4">
+            <span>🚚 Livraison point relais offerte dès 60€</span>
+            <span class="hidden md:inline-block mx-4">|</span>
+            <span class="hidden md:inline-block">✅ 1g d'échantillon dans chaque commande !</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-sage">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2 hover:opacity-80 transition duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading text-2xl md:text-3xl font-bold text-darkgreen">CBD Relax</span>
+                </a>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="bg-gradient-to-r from-sage via-lightgreen to-darkgreen py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="font-heading text-5xl md:text-6xl font-bold text-white mb-4">📰 Blog</h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto">Découvrez nos articles sur le CBD, ses bienfaits, la législation et bien plus encore.</p>
+        </div>
+    </div>
+
+    <!-- Blog Posts -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Article 1 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1612828786441-b6f1f2e3e0e1?w=800&h=400&fit=crop" alt="CBD : bienfaits et légalité" class="w-full h-48 object-cover">
+                    <span class="absolute top-4 left-4 bg-lightgreen text-white text-xs font-bold px-3 py-1 rounded-full">ÉDUCATION</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-xs text-gray-500">15 Novembre 2024</span>
+                    <h2 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">CBD : Bienfaits et Légalité en France</h2>
+                    <p class="text-gray-600 text-sm mb-4">Découvrez tout ce que vous devez savoir sur le CBD, ses bienfaits pour la santé et la législation française...</p>
+                    <a href="#" class="text-lightgreen hover:text-darkgreen font-semibold text-sm">Lire la suite →</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&h=400&fit=crop" alt="Comment choisir son huile CBD" class="w-full h-48 object-cover">
+                    <span class="absolute top-4 left-4 bg-sage text-white text-xs font-bold px-3 py-1 rounded-full">GUIDE</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-xs text-gray-500">10 Novembre 2024</span>
+                    <h2 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Comment Choisir son Huile CBD ?</h2>
+                    <p class="text-gray-600 text-sm mb-4">Guide complet pour choisir l'huile CBD qui vous convient selon vos besoins et votre mode de vie...</p>
+                    <a href="#" class="text-lightgreen hover:text-darkgreen font-semibold text-sm">Lire la suite →</a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=400&fit=crop" alt="Différence fleurs et résines" class="w-full h-48 object-cover">
+                    <span class="absolute top-4 left-4 bg-gold text-white text-xs font-bold px-3 py-1 rounded-full">COMPARAISON</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-xs text-gray-500">5 Novembre 2024</span>
+                    <h2 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Fleurs vs Résines CBD : Quelle Différence ?</h2>
+                    <p class="text-gray-600 text-sm mb-4">Comprendre les différences entre les fleurs et les résines CBD pour faire le bon choix...</p>
+                    <a href="#" class="text-lightgreen hover:text-darkgreen font-semibold text-sm">Lire la suite →</a>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1612828786441-b6f1f2e3e0e1?w=800&h=400&fit=crop" alt="CBD et sommeil" class="w-full h-48 object-cover">
+                    <span class="absolute top-4 left-4 bg-lightgreen text-white text-xs font-bold px-3 py-1 rounded-full">SANTÉ</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-xs text-gray-500">1 Novembre 2024</span>
+                    <h2 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">CBD et Sommeil : Comment ça Marche ?</h2>
+                    <p class="text-gray-600 text-sm mb-4">Découvrez comment le CBD peut améliorer votre qualité de sommeil et vous aider à mieux vous reposer...</p>
+                    <a href="#" class="text-lightgreen hover:text-darkgreen font-semibold text-sm">Lire la suite →</a>
+                </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&h=400&fit=crop" alt="Dosage CBD" class="w-full h-48 object-cover">
+                    <span class="absolute top-4 left-4 bg-sage text-white text-xs font-bold px-3 py-1 rounded-full">GUIDE</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-xs text-gray-500">28 Octobre 2024</span>
+                    <h2 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Comment Doser son CBD ?</h2>
+                    <p class="text-gray-600 text-sm mb-4">Guide pratique pour trouver le bon dosage de CBD selon vos besoins et votre tolérance...</p>
+                    <a href="#" class="text-lightgreen hover:text-darkgreen font-semibold text-sm">Lire la suite →</a>
+                </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=400&fit=crop" alt="Culture chanvre" class="w-full h-48 object-cover">
+                    <span class="absolute top-4 left-4 bg-gold text-white text-xs font-bold px-3 py-1 rounded-full">ÉDUCATION</span>
+                </div>
+                <div class="p-6">
+                    <span class="text-xs text-gray-500">20 Octobre 2024</span>
+                    <h2 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Notre Engagement : Chanvre Biologique</h2>
+                    <p class="text-gray-600 text-sm mb-4">Découvrez notre processus de culture biologique et notre engagement pour la qualité...</p>
+                    <a href="#" class="text-lightgreen hover:text-darkgreen font-semibold text-sm">Lire la suite →</a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-anthracite text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© 2024 CBD Relax. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

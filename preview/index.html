@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="fr" style="height: auto; min-height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relax CBD - Naturel, Légal, Apaisant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/cart.js"></script>
+    <!-- Graphik Font - Alternative gratuite Inter (très similaire) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Graphik Font via @font-face (si vous avez les fichiers) */
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Regular.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Medium.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Semibold.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Semibold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Bold.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342',
+                        darkorange: '#E65100'
+                    },
+                    fontFamily: {
+                        heading: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Amélioration du contraste et couleurs complémentaires */
+        body {
+            background: #FAFAF8;
+            color: #1A1A1A;
+        }
+        .text-anthracite {
+            color: #1A1A1A !important;
+        }
+        .bg-darkgreen {
+            background: #2D5016 !important;
+        }
+        .text-darkgreen {
+            color: #2D5016 !important;
+        }
+        /* Badges promotionnels très visibles */
+        .promo-badge {
+            background: linear-gradient(135deg, #FF6B35 0%, #E65100 100%);
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+        }
+        /* Amélioration contraste texte */
+        .text-gray-600 {
+            color: #4A4A4A !important;
+        }
+        .text-gray-400 {
+            color: #6B6B6B !important;
+        }
+        /* Carrousel des bannières promotionnelles */
+        #promo-carousel {
+            display: flex;
+            width: 300%;
+        }
+        #promo-carousel > div {
+            width: 33.333%;
+        }
+    </style>
+</head>
+<body class="font-body text-anthracite bg-offwhite" style="height: auto; min-height: 100%;">
+    
+    <!-- Promotional Banners (inspiré de mychanvre.fr) - Carrousel -->
+    <div class="relative bg-gradient-to-r from-orange via-gold to-orange text-white py-3 overflow-hidden">
+        <div id="promo-carousel" class="flex transition-transform duration-500 ease-in-out">
+            <div class="min-w-full text-center font-bold text-sm md:text-base px-4 flex-shrink-0">
+                <span class="inline-block animate-pulse">🎁</span>
+                <span class="mx-2">10Gr offerts dès 89€ d'achats</span>
+                <span class="inline-block animate-pulse">🎁</span>
+            </div>
+            <div class="min-w-full text-center font-bold text-sm md:text-base px-4 flex-shrink-0">
+                <span class="inline-block animate-pulse">⚡</span>
+                <span class="mx-2">Promotions jusqu'à -40% sur tout le site</span>
+                <span class="inline-block animate-pulse">⚡</span>
+            </div>
+            <div class="min-w-full text-center font-bold text-sm md:text-base px-4 flex-shrink-0">
+                <span class="inline-block animate-pulse">🔥</span>
+                <span class="mx-2">2 Achetés = 1 Offert sur sélection</span>
+                <span class="inline-block animate-pulse">🔥</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Bar (inspiré de mychanvre.fr) -->
+    <div class="bg-darkgreen text-white py-2 text-center text-xs md:text-sm font-semibold">
+        <div class="container mx-auto px-4">
+            <span>🚚 Livraison point relais offerte dès 60€</span>
+            <span class="hidden md:inline-block mx-4">|</span>
+            <span class="hidden md:inline-block">✅ 1g d'échantillon dans chaque commande !</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-sage">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <a href="/" class="flex items-center space-x-2 hover:opacity-80 transition duration-300">
+                        <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-leaf text-white text-xl"></i>
+                        </div>
+                        <span class="font-heading text-2xl md:text-3xl font-bold text-darkgreen">Relax CBD</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-4">
+                    <!-- Fleurs Dropdown -->
+                    <div class="relative group">
+                        <a href="/fleurs" class="font-heading font-semibold text-anthracite hover:text-sage transition duration-300 border-b-2 border-transparent hover:border-sage pb-1 flex items-center">
+                            Fleurs <i class="fas fa-chevron-down text-xs ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-sage opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="p-4">
+                                <a href="/fleurs-cbd" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Fleurs CBD ⭐</span>
+                                </a>
+                                <a href="/fleurs-cbd-plus" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Fleurs CBD+ ⭐⭐</span>
+                                </a>
+                                <a href="/fleurs" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition border-t border-gray-200 mt-2 pt-2">
+                                    <span class="font-semibold">Toutes Nos Fleurs 👀</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Résines Dropdown -->
+                    <div class="relative group">
+                        <a href="/resines" class="font-heading font-semibold text-anthracite hover:text-sage transition duration-300 border-b-2 border-transparent hover:border-sage pb-1 flex items-center">
+                            Résines <i class="fas fa-chevron-down text-xs ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-sage opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="p-4">
+                                <a href="/resines-cbd" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Résines CBD ⭐</span>
+                                </a>
+                                <a href="/resines-cbd-plus" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Résines CBD+ ⭐⭐</span>
+                                </a>
+                                <a href="/resines" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition border-t border-gray-200 mt-2 pt-2">
+                                    <span class="font-semibold">Tous nos Hash 👀</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Huiles & Concentrés -->
+                    <div class="relative group">
+                        <a href="/huiles" class="font-heading font-semibold text-anthracite hover:text-sage transition duration-300 border-b-2 border-transparent hover:border-sage pb-1 flex items-center">
+                            Huiles <i class="fas fa-chevron-down text-xs ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-sage opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="p-4">
+                                <a href="/huiles" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Huiles CBD 💧</span>
+                                </a>
+                                <a href="/concentres" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Concentrés CBD ⚗️</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Autres Produits -->
+                    <div class="relative group">
+                        <a href="/collection" class="font-heading font-semibold text-anthracite hover:text-sage transition duration-300 border-b-2 border-transparent hover:border-sage pb-1 flex items-center">
+                            Autres <i class="fas fa-chevron-down text-xs ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-sage opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="p-4">
+                                <a href="/tisanes" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Tisanes CBD 🫖</span>
+                                </a>
+                                <a href="/gummies" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Gummies CBD 🍬</span>
+                                </a>
+                                <a href="/substituts-tabac" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Substituts de Tabac 🚭</span>
+                                </a>
+                                <a href="/pre-rolls" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition border-t border-gray-200 mt-2 pt-2">
+                                    <span class="font-semibold">Pré-Rolls 💨</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Starter Pack & Accessoires -->
+                    <div class="relative group">
+                        <a href="/starter-pack" class="font-heading font-semibold text-anthracite hover:text-sage transition duration-300 border-b-2 border-transparent hover:border-sage pb-1 flex items-center">
+                            Packs <i class="fas fa-chevron-down text-xs ml-1"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-sage opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="p-4">
+                                <a href="/starter-pack" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Starter pack 📦</span>
+                                </a>
+                                <a href="/accessoires" class="block py-2 px-4 hover:bg-sage/10 rounded-lg transition">
+                                    <span class="font-semibold">Accessoires 🧰</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/blog" class="font-heading font-semibold text-anthracite hover:text-sage transition duration-300 border-b-2 border-transparent hover:border-sage pb-1">Blog</a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <button class="text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <a href="/account" class="text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-user text-xl"></i>
+                    </a>
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg" style="display: none;">0</span>
+                    </a>
+                    <button class="lg:hidden text-anthracite hover:text-sage transition duration-300" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pb-4 border-t border-gray-200 pt-4">
+                <nav class="flex flex-col space-y-2">
+                    <div class="font-heading font-bold text-darkgreen mb-1">Fleurs</div>
+                    <a href="/fleurs-cbd" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Fleurs CBD ⭐</a>
+                    <a href="/fleurs-cbd-plus" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Fleurs CBD+ ⭐⭐</a>
+                    <a href="/fleurs" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Toutes Nos Fleurs 👀</a>
+                    
+                    <div class="font-heading font-bold text-darkgreen mb-1 mt-3">Résines</div>
+                    <a href="/resines-cbd" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Résines CBD ⭐</a>
+                    <a href="/resines-cbd-plus" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Résines CBD+ ⭐⭐</a>
+                    <a href="/resines" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Tous nos Hash 👀</a>
+                    
+                    <div class="font-heading font-bold text-darkgreen mb-1 mt-3">Huiles</div>
+                    <a href="/huiles" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Huiles CBD 💧</a>
+                    <a href="/concentres" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Concentrés CBD ⚗️</a>
+                    
+                    <div class="font-heading font-bold text-darkgreen mb-1 mt-3">Autres</div>
+                    <a href="/tisanes" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Tisanes CBD 🫖</a>
+                    <a href="/gummies" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Gummies CBD 🍬</a>
+                    <a href="/substituts-tabac" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Substituts de Tabac 🚭</a>
+                    <a href="/pre-rolls" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Pré-Rolls 💨</a>
+                    
+                    <div class="font-heading font-bold text-darkgreen mb-1 mt-3">Packs</div>
+                    <a href="/starter-pack" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Starter pack 📦</a>
+                    <a href="/accessoires" class="pl-4 font-heading text-anthracite hover:text-sage transition duration-300">Accessoires 🧰</a>
+                    
+                    <a href="/blog" class="font-heading font-bold text-darkgreen mt-3 pt-3 border-t border-gray-200">Blog</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (inspiré de mychanvre.fr) -->
+    <section class="relative bg-gradient-to-br from-darkgreen via-sage to-darkgreen overflow-hidden min-h-[70vh] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=1080&fit=crop&q=80" alt="Forêt de Redwoods" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-darkgreen/90 via-darkgreen/80 to-darkgreen/90"></div>
+        </div>
+        <div class="relative container mx-auto px-4 py-16 md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Left: Hero Text -->
+                <div>
+                    <div class="inline-block mb-4">
+                        <span class="bg-orange text-white font-bold px-4 py-2 rounded-full text-sm md:text-base shadow-lg animate-pulse">🔥 Qualité Premium</span>
+                    </div>
+                    <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                        CBD Relax<br>
+                        <span class="text-sage bg-white/20 px-4 py-2 rounded-lg inline-block">Born to Chill 🌿</span>
+                    </h1>
+                    <p class="text-xl text-white mb-8 leading-relaxed font-medium drop-shadow-md">
+                        Découvrez notre sélection de produits CBD de qualité supérieure, testés en laboratoire et conformes à la législation française.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="/collection" class="inline-block bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-heading font-bold px-8 py-4 rounded-xl transition duration-300 text-center shadow-xl transform hover:scale-105">
+                            Découvrir la boutique
+                        </a>
+                        <a href="#bestsellers" class="inline-block bg-white hover:bg-beige text-darkgreen font-heading font-bold px-8 py-4 rounded-xl transition duration-300 text-center shadow-xl border-2 border-white transform hover:scale-105">
+                            Nos best-sellers
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right: Promotional Cards (inspiré de mychanvre.fr) -->
+                <div class="space-y-4">
+                    <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-2xl border-2 border-orange/30">
+                        <div class="text-center">
+                            <h3 class="font-heading text-2xl font-bold text-darkgreen mb-2">89€ Achetés = 10gr OFFERTS</h3>
+                            <p class="text-gray-600 mb-4">Profitez de notre offre spéciale</p>
+                            <a href="/collection" class="inline-block bg-gradient-to-r from-orange to-gold text-white font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                                Shop Now
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-2xl border-2 border-sage/30">
+                        <div class="text-center">
+                            <h3 class="font-heading text-2xl font-bold text-darkgreen mb-2">1 gr offert dans chaque Commande</h3>
+                            <p class="text-gray-600 mb-4">Un échantillon gratuit à chaque achat</p>
+                            <a href="/collection" class="inline-block bg-gradient-to-r from-sage to-lightgreen text-white font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                                Shop Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-4">Nos Catégories</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Explorez notre gamme complète de produits CBD premium</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                <a href="/collection" class="group cursor-pointer">
+                    <div class="bg-offwhite rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 mb-4">
+                        <img src="https://images.unsplash.com/photo-1612828786441-b6f1f2e3e0e1?w=400&h=400&fit=crop" alt="Fleurs CBD" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-darkgreen text-center">Fleurs CBD</h3>
+                </a>
+                <a href="/collection" class="group cursor-pointer">
+                    <div class="bg-offwhite rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 mb-4">
+                        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=400&fit=crop" alt="Huiles CBD" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-darkgreen text-center">Huiles CBD</h3>
+                </a>
+                <a href="/collection" class="group cursor-pointer">
+                    <div class="bg-offwhite rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 mb-4">
+                        <img src="https://images.unsplash.com/photo-1582719471137-c3967ffb1c42?w=400&h=400&fit=crop" alt="E-liquides" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-darkgreen text-center">E-liquides</h3>
+                </a>
+                <a href="/collection" class="group cursor-pointer">
+                    <div class="bg-offwhite rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 mb-4">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&h=400&fit=crop" alt="Résines" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-darkgreen text-center">Résines</h3>
+                </a>
+                <a href="/collection" class="group cursor-pointer">
+                    <div class="bg-offwhite rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 mb-4">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&h=400&fit=crop" alt="Gummies" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-darkgreen text-center">Gummies</h3>
+                </a>
+                <a href="/collection" class="group cursor-pointer">
+                    <div class="bg-offwhite rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 mb-4">
+                        <img src="https://images.unsplash.com/photo-1612828786441-b6f1f2e3e0e1?w=400&h=400&fit=crop" alt="Nouvelle Molécule" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-darkgreen text-center">Nouvelle Molécule</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section (inspiré de mychanvre.fr - Cyber Monday) -->
+    <section class="py-16 bg-gradient-to-r from-orange/5 via-gold/5 to-orange/5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-2">Promotions</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-orange to-gold mx-auto mb-4"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="promo-products-grid">
+                <!-- Produits en promotion chargés via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Fleurs de CBD Section (inspiré de mychanvre.fr) -->
+    <section id="bestsellers" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-2">Nos fleurs de CBD</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-sage to-lightgreen"></div>
+                </div>
+                <a href="/fleurs" class="hidden md:block text-sage hover:text-darkgreen font-semibold">
+                    Vers nos fleurs de CBD <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8" id="fleurs-grid">
+                <!-- Fleurs chargées via JS -->
+            </div>
+            <div class="text-center mt-8 md:hidden">
+                <a href="/fleurs" class="inline-block text-sage hover:text-darkgreen font-semibold">
+                    Vers nos fleurs de CBD <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Résines CBD Section (inspiré de mychanvre.fr) -->
+    <section class="py-16 md:py-24 bg-offwhite">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-2">Nos résines CBD</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-orange to-gold"></div>
+                </div>
+                <a href="/resines" class="hidden md:block text-sage hover:text-darkgreen font-semibold">
+                    Vers les résines CBD <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8" id="resines-grid">
+                <!-- Résines chargées via JS -->
+            </div>
+            <div class="text-center mt-8 md:hidden">
+                <a href="/resines" class="inline-block text-sage hover:text-darkgreen font-semibold">
+                    Vers les résines CBD <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-4">Pourquoi Nous Choisir ?</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Notre engagement pour votre bien-être</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-sage bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-flask text-sage text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-darkgreen mb-3">Tests en Laboratoire</h3>
+                    <p class="text-gray-600">Tous nos produits sont testés par des laboratoires indépendants pour garantir leur qualité.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-sage bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-certificate text-sage text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-darkgreen mb-3">THC < 0,3%</h3>
+                    <p class="text-gray-600">Conformité garantie avec la législation française. Tous nos produits respectent les normes légales.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-sage bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shipping-fast text-sage text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-darkgreen mb-3">Livraison Rapide</h3>
+                    <p class="text-gray-600">Expédition sous 24h en colis discret. Livraison gratuite dès 50€ d'achat.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-sage bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-sage text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-darkgreen mb-3">Produits Premium</h3>
+                    <p class="text-gray-600">Sélection rigoureuse de producteurs européens certifiés pour une qualité optimale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis Clients Section (inspiré de mychanvre.fr) -->
+    <section class="py-16 md:py-24 bg-gradient-to-br from-sage/10 via-white to-lightgreen/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <div class="flex text-gold text-2xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-darkgreen">4,9</span>
+                </div>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-2">⭐⭐⭐⭐⭐ (232) Avis</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-4">Ce que nos clients disent de nous</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-sage/20 hover:border-sage transition">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic text-lg">"Excellente qualité de produits, livraison rapide et service client très réactif. Je recommande vivement !"</p>
+                    <div class="flex items-center pt-4 border-t border-gray-200">
+                        <div class="w-14 h-14 bg-gradient-to-br from-sage to-lightgreen rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                            MC
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-darkgreen">Marie C.</p>
+                            <p class="text-sm text-gray-500">Cliente depuis 6 mois</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-sage/20 hover:border-sage transition">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic text-lg">"Les fleurs sont de très bonne qualité, bien conditionnées. Le site est clair et les informations complètes."</p>
+                    <div class="flex items-center pt-4 border-t border-gray-200">
+                        <div class="w-14 h-14 bg-gradient-to-br from-orange to-gold rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                            JD
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-darkgreen">Julien D.</p>
+                            <p class="text-sm text-gray-500">Client depuis 1 an</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-sage/20 hover:border-sage transition">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic text-lg">"Parfait pour la relaxation après le travail. Les huiles sont efficaces et le goût est agréable."</p>
+                    <div class="flex items-center pt-4 border-t border-gray-200">
+                        <div class="w-14 h-14 bg-gradient-to-br from-lightgreen to-darkgreen rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                            SL
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-darkgreen">Sophie L.</p>
+                            <p class="text-sm text-gray-500">Cliente depuis 3 mois</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les actualités CBD Section (inspiré de mychanvre.fr) -->
+    <section id="blog" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-darkgreen mb-4">Les actualités CBD</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-sage to-lightgreen mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border-2 border-transparent hover:border-sage transform hover:-translate-y-2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1612828786441-b6f1f2e3e0e1?w=600&h=400&fit=crop" alt="Qu'est-ce que le CBD" class="w-full h-56 object-cover">
+                        <span class="absolute top-4 left-4 bg-white text-sage font-bold px-3 py-1 rounded-full text-sm shadow-lg">Guide débutant</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Qu'est-ce que le CBD ?</h3>
+                        <p class="text-gray-600 mb-4">Découvrez les bases du cannabidiol, ses origines et ses différences avec le THC.</p>
+                        <a href="/blog" class="text-sage hover:text-darkgreen font-semibold inline-flex items-center group">
+                            Lire l'article <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border-2 border-transparent hover:border-sage transform hover:-translate-y-2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&h=400&fit=crop" alt="Légalité CBD" class="w-full h-56 object-cover">
+                        <span class="absolute top-4 left-4 bg-white text-orange font-bold px-3 py-1 rounded-full text-sm shadow-lg">Législation</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Le CBD est-il légal en France ?</h3>
+                        <p class="text-gray-600 mb-4">Tout comprendre sur la législation française et européenne concernant le CBD.</p>
+                        <a href="/blog" class="text-sage hover:text-darkgreen font-semibold inline-flex items-center group">
+                            Lire l'article <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border-2 border-transparent hover:border-sage transform hover:-translate-y-2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop" alt="Bienfaits CBD" class="w-full h-56 object-cover">
+                        <span class="absolute top-4 left-4 bg-white text-lightgreen font-bold px-3 py-1 rounded-full text-sm shadow-lg">Bien-être</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-xl font-bold text-darkgreen mt-2 mb-3">Les bienfaits du CBD</h3>
+                        <p class="text-gray-600 mb-4">Découvrez les propriétés relaxantes et apaisantes du cannabidiol.</p>
+                        <a href="/blog" class="text-sage hover:text-darkgreen font-semibold inline-flex items-center group">
+                            Lire l'article <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (inspiré de mychanvre.fr) -->
+    <section id="about" class="py-16 md:py-24 bg-gradient-to-br from-darkgreen via-sage/20 to-lightgreen/20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-darkgreen mb-6">MAIS ALORS CBD RELAX C'EST QUOI ?</h2>
+            </div>
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <p class="text-xl text-gray-800 mb-6 leading-relaxed font-medium">
+                    Créée en 2020, <strong class="text-darkgreen">CBD Relax</strong> a pour vocation de rendre la France entière <strong class="text-darkgreen">plus chill</strong> ! 🌿
+                </p>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Notre mission est simple : proposer à nos clients des produits à base de CBD de qualité supérieure pour offrir détente, bien-être, et <strong class="text-darkgreen">good vibes</strong> au quotidien en mettant l'accent sur la qualité et l'authenticité de nos produits.
+                </p>
+                <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                    Avec plus de <strong class="text-darkgreen text-2xl">10 000 clients satisfaits</strong>, nous sommes le partenaire idéal pour ceux qui recherchent des moments de relaxation.
+                </p>
+                <p class="text-3xl font-heading font-bold text-darkgreen mb-8">Bienvenue au club.</p>
+                <a href="/fleurs" class="inline-block bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-heading font-bold px-10 py-5 rounded-xl transition duration-300 shadow-xl transform hover:scale-105 text-lg">
+                    VERS les fleurs cbd
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16 max-w-6xl mx-auto">
+                <div class="text-center bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border-2 border-sage/20">
+                    <div class="w-20 h-20 bg-gradient-to-br from-sage to-lightgreen rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-flask text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-3">Tests en Laboratoire</h3>
+                    <p class="text-gray-600 text-sm">Tous nos produits sont testés par des laboratoires indépendants pour garantir leur qualité.</p>
+                </div>
+                <div class="text-center bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border-2 border-sage/20">
+                    <div class="w-20 h-20 bg-gradient-to-br from-orange to-gold rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-certificate text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-3">THC < 0,3%</h3>
+                    <p class="text-gray-600 text-sm">Conformité garantie avec la législation française. Tous nos produits respectent les normes légales.</p>
+                </div>
+                <div class="text-center bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border-2 border-sage/20">
+                    <div class="w-20 h-20 bg-gradient-to-br from-lightgreen to-darkgreen rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-shipping-fast text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-3">Livraison Rapide</h3>
+                    <p class="text-gray-600 text-sm">Expédition sous 24h en colis discret. Livraison gratuite dès 60€ d'achat.</p>
+                </div>
+                <div class="text-center bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border-2 border-sage/20">
+                    <div class="w-20 h-20 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-award text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-3">Produits Premium</h3>
+                    <p class="text-gray-600 text-sm">Sélection rigoureuse de producteurs européens certifiés pour une qualité optimale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section (inspiré de mychanvre.fr) -->
+    <section class="py-16 bg-gradient-to-r from-darkgreen via-sage to-darkgreen relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"1\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Newsletter</h2>
+                <p class="text-xl text-white/90 mb-2 font-medium">Inscrivez-vous à la newsletter.</p>
+                <p class="text-lg text-white/80 mb-8">Parce qu&apos;on a plein de trucs cool à vous dire (et parfois des promos aussi).</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto" id="newsletter-form">
+                    <input type="email" placeholder="E-mail" class="flex-1 px-6 py-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage text-darkgreen font-medium" required>
+                    <button type="submit" class="bg-gradient-to-r from-orange to-gold hover:from-gold hover:to-orange text-white font-heading font-bold px-8 py-4 rounded-xl transition duration-300 shadow-xl transform hover:scale-105">
+                        S'inscrire
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (inspiré de mychanvre.fr) -->
+    <footer class="bg-anthracite text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-leaf text-white text-xl"></i>
+                        </div>
+                        <span class="font-heading text-2xl font-bold">CBD Relax</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">Votre partenaire bien-être pour des produits CBD de qualité supérieure. Born to Chill 🌿</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-sage bg-opacity-20 hover:bg-sage rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-sage bg-opacity-20 hover:bg-sage rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-sage bg-opacity-20 hover:bg-sage rounded-full flex items-center justify-center transition duration-300 transform hover:scale-110">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-heading text-lg font-semibold mb-4">Boutique</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/fleurs-cbd" class="text-gray-400 hover:text-sage transition duration-300">Fleurs CBD ⭐</a></li>
+                        <li><a href="/fleurs-cbd-plus" class="text-gray-400 hover:text-sage transition duration-300">Fleurs CBD+ ⭐⭐</a></li>
+                        <li><a href="/fleurs" class="text-gray-400 hover:text-sage transition duration-300">Toutes Nos Fleurs 👀</a></li>
+                        <li><a href="/resines-cbd" class="text-gray-400 hover:text-sage transition duration-300">Résines CBD ⭐</a></li>
+                        <li><a href="/resines-cbd-plus" class="text-gray-400 hover:text-sage transition duration-300">Résines CBD+ ⭐⭐</a></li>
+                        <li><a href="/resines" class="text-gray-400 hover:text-sage transition duration-300">Tous nos Hash 👀</a></li>
+                        <li><a href="/huiles" class="text-gray-400 hover:text-sage transition duration-300">Huiles CBD 💧</a></li>
+                        <li><a href="/concentres" class="text-gray-400 hover:text-sage transition duration-300">Concentrés CBD ⚗️</a></li>
+                        <li><a href="/tisanes" class="text-gray-400 hover:text-sage transition duration-300">Tisanes CBD 🫖</a></li>
+                        <li><a href="/gummies" class="text-gray-400 hover:text-sage transition duration-300">Gummies CBD 🍬</a></li>
+                        <li><a href="/substituts-tabac" class="text-gray-400 hover:text-sage transition duration-300">Substituts de Tabac 🚭</a></li>
+                        <li><a href="/pre-rolls" class="text-gray-400 hover:text-sage transition duration-300">Pré-Rolls 💨</a></li>
+                        <li><a href="/starter-pack" class="text-gray-400 hover:text-sage transition duration-300">Starter pack 📦</a></li>
+                        <li><a href="/accessoires" class="text-gray-400 hover:text-sage transition duration-300">Accessoires 🧰</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-heading text-lg font-semibold mb-4">Besoin d'aide</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-sage transition duration-300">Contactez nous</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-sage transition duration-300">À propos</a></li>
+                        <li><a href="/blog" class="text-gray-400 hover:text-sage transition duration-300">Blogs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-sage transition duration-300">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-heading text-lg font-semibold mb-4">Légal</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-sage transition duration-300">Mentions légales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-sage transition duration-300">CGV</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-sage transition duration-300">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-sage transition duration-300">Politique CBD</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-400 text-sm text-center md:text-left">
+                        © 2025 - CBD RELAX CBD<br>
+                        Produits CBD conformes à la législation française (THC < 0,3%).
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <i class="fab fa-cc-visa text-4xl text-gray-500 hover:text-gray-300 transition"></i>
+                        <i class="fab fa-cc-mastercard text-4xl text-gray-500 hover:text-gray-300 transition"></i>
+                        <i class="fab fa-cc-paypal text-4xl text-gray-500 hover:text-gray-300 transition"></i>
+                        <i class="fab fa-cc-amex text-4xl text-gray-500 hover:text-gray-300 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carrousel des bannières promotionnelles
+        let currentPromo = 0;
+        const promoCarousel = document.getElementById('promo-carousel');
+        const promos = promoCarousel.querySelectorAll('div');
+        
+        function rotatePromos() {
+            currentPromo = (currentPromo + 1) % promos.length;
+            promoCarousel.style.transform = `translateX(-${currentPromo * 100}%)`;
+        }
+        
+        if (promoCarousel) {
+            setInterval(rotatePromos, 4000);
+        }
+
+        // Fonction helper pour créer une carte produit avec poids et prix
+        function createProductCard(product, showDiscount = true) {
+            const discount = product.compare_at_price ? Math.round((1 - product.price/product.compare_at_price) * 100) : 0;
+            const quantityOptions = product.quantityOptions || [];
+            const firstOption = quantityOptions[0] || { qty: 1, price: product.price, unit: 'unité' };
+            
+            // Calculer le prix au gramme/unité (les prix sont en centimes)
+            let pricePerUnit;
+            if (firstOption.pricePerGram) {
+                pricePerUnit = firstOption.pricePerGram / 100; // Convertir centimes en euros
+            } else if (firstOption.pricePerUnit) {
+                pricePerUnit = firstOption.pricePerUnit / 100;
+            } else {
+                pricePerUnit = (firstOption.price / firstOption.qty) / 100; // Prix total / quantité en euros
+            }
+            
+            const unit = firstOption.unit || 'g';
+            
+            // Déterminer le type de badge (Indoor, Greenhouse, etc.)
+            const typeBadge = product.tags && product.tags.find(t => ['INDOOR', 'GREENHOUSE', 'OUTDOOR'].includes(t)) || 'INDOOR';
+            const cbdBadge = product.cbd ? `${product.cbd}%` : '';
+            
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border-2 border-transparent hover:border-sage transform hover:-translate-y-2';
+            card.innerHTML = `
+                <div class="relative">
+                    <img src="${product.image}" alt="${product.title}" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 left-4 flex flex-col gap-2">
+                        ${typeBadge ? `<span class="bg-black text-white text-xs font-bold px-3 py-1 rounded-full">${typeBadge}</span>` : ''}
+                        ${cbdBadge ? `<span class="bg-black text-white text-xs font-bold px-3 py-1 rounded-full">${cbdBadge}</span>` : ''}
+                    </div>
+                    ${showDiscount && discount > 0 ? `<span class="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-lg">-${discount}%</span>` : ''}
+                    <span class="absolute bottom-4 right-4 bg-gradient-to-r from-darkgreen to-sage text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">THC < 0,3%</span>
+                </div>
+                <div class="p-6 bg-white">
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-2">${product.title}</h3>
+                    <p class="text-gray-700 text-sm mb-2 font-medium">${product.type || 'Produit premium'}</p>
+                    <p class="text-sm font-semibold text-darkgreen mb-3">À partir de ${(pricePerUnit || 0).toFixed(2)}€/${unit === 'G' ? 'g' : unit === 'unité' ? 'unité' : unit}</p>
+                    
+                    ${quantityOptions.length > 0 ? `
+                        <select class="w-full mb-4 px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-sage focus:outline-none text-sm font-medium" id="qty-select-${product.id}" onchange="updateProductPriceFromSelect(${product.id})">
+                            ${quantityOptions.map((opt, idx) => {
+                                const optPrice = opt.price / 100; // Prix total en euros
+                                // Calculer le prix au gramme/unité
+                                let optPricePerUnit;
+                                if (opt.pricePerGram) {
+                                    optPricePerUnit = opt.pricePerGram / 100;
+                                } else if (opt.pricePerUnit) {
+                                    optPricePerUnit = opt.pricePerUnit / 100;
+                                } else {
+                                    optPricePerUnit = (opt.price / opt.qty) / 100;
+                                }
+                                const unitLabel = opt.unit === 'G' ? 'g' : opt.unit === 'unité' ? 'unité' : opt.unit;
+                                const qtyLabel = opt.qty + (opt.unit === 'G' ? 'g' : opt.unit === 'unité' ? '' : ' ' + opt.unit);
+                                return `<option value="${idx}" data-price="${opt.price}" data-original-price="${opt.originalPrice || opt.price}" data-qty="${opt.qty}">${qtyLabel} (${optPricePerUnit.toFixed(2)}€/${unitLabel})</option>`;
+                            }).join('')}
+                        </select>
+                    ` : ''}
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        ${firstOption.originalPrice && firstOption.originalPrice > firstOption.price ? `<span class="text-purple-600 line-through text-sm" id="original-price-${product.id}">${(firstOption.originalPrice/100).toFixed(2)}€</span>` : product.compare_at_price ? `<span class="text-purple-600 line-through text-sm" id="original-price-${product.id}">${(product.compare_at_price/100).toFixed(2)}€</span>` : ''}
+                        <span class="font-heading text-2xl font-bold text-darkgreen" id="price-${product.id}">${(firstOption.price/100).toFixed(2)}€</span>
+                    </div>
+                    <button onclick="event.preventDefault(); addProductToCart(${product.id}, '${(product.slug || product.id).replace(/'/g, "\\'")}')" class="w-full bg-black hover:bg-gray-800 text-white font-bold px-6 py-3 rounded-lg transition duration-300 shadow-lg transform hover:scale-105">
+                        AJOUTER AU PANIER - <span id="cart-price-${product.id}">${(firstOption.price/100).toFixed(2)}€</span>
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Fonction pour mettre à jour le prix selon la quantité
+        function updateProductPriceFromSelect(productId) {
+            const select = document.getElementById(`qty-select-${productId}`);
+            if (!select) return;
+            
+            const selectedOption = select.options[select.selectedIndex];
+            const price = parseFloat(selectedOption.dataset.price) / 100; // Prix en euros
+            const originalPrice = selectedOption.dataset.originalPrice ? parseFloat(selectedOption.dataset.originalPrice) / 100 : null;
+            
+            // Mettre à jour le prix affiché
+            const priceEl = document.getElementById(`price-${productId}`);
+            const cartPriceEl = document.getElementById(`cart-price-${productId}`);
+            
+            if (priceEl) priceEl.textContent = `${price.toFixed(2)}€`;
+            if (cartPriceEl) cartPriceEl.textContent = `${price.toFixed(2)}€`;
+            
+            // Mettre à jour le prix barré si nécessaire
+            const originalPriceEl = document.getElementById(`original-price-${productId}`);
+            if (originalPriceEl) {
+                if (originalPrice && originalPrice > price) {
+                    originalPriceEl.textContent = `${originalPrice.toFixed(2)}€`;
+                    originalPriceEl.style.display = 'inline';
+                } else {
+                    originalPriceEl.style.display = 'none';
+                }
+            }
+        }
+
+        // Fonction pour ajouter un produit au panier avec quantité
+        function addProductToCart(productId, slug) {
+            const select = document.getElementById(`qty-select-${productId}`);
+            let quantity = 1;
+            let variant = null;
+            
+            if (select) {
+                const selectedIndex = select.value;
+                const product = window.currentProducts?.find(p => p.id === productId);
+                if (product && product.quantityOptions) {
+                    variant = product.quantityOptions[selectedIndex];
+                    quantity = variant.qty;
+                }
+            }
+            
+            addToCart(productId, variant, quantity);
+        }
+
+        // Charger les produits en promotion
+        async function loadPromoProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                const promoGrid = document.getElementById('promo-products-grid');
+                const promoProducts = products.filter(p => p.compare_at_price && p.compare_at_price > p.price).slice(0, 4);
+                
+                if (!window.currentProducts) window.currentProducts = [];
+                window.currentProducts.push(...promoProducts);
+                
+                promoProducts.forEach(product => {
+                    const card = createProductCard(product, true);
+                    promoGrid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Charger les fleurs
+        async function loadFleurs() {
+            try {
+                const response = await fetch('/api/categories/fleurs');
+                const products = await response.json();
+                const grid = document.getElementById('fleurs-grid');
+                const fleurs = products.slice(0, 4);
+                
+                if (!window.currentProducts) window.currentProducts = [];
+                window.currentProducts.push(...fleurs);
+                
+                fleurs.forEach(product => {
+                    const card = createProductCard(product, true);
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Charger les résines
+        async function loadResines() {
+            try {
+                const response = await fetch('/api/categories/resines');
+                const products = await response.json();
+                const grid = document.getElementById('resines-grid');
+                const resines = products.slice(0, 4);
+                
+                if (!window.currentProducts) window.currentProducts = [];
+                window.currentProducts.push(...resines);
+                
+                resines.forEach(product => {
+                    const card = createProductCard(product, true);
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Charger les produits
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                const grid = document.getElementById('products-grid');
+                
+                products.forEach(product => {
+                    const discount = product.compare_at_price ? Math.round((1 - product.price/product.compare_at_price) * 100) : 0;
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border-2 border-transparent hover:border-sage transform hover:-translate-y-2';
+                    card.innerHTML = `
+                        <a href="/products/${product.slug || product.id}" class="block">
+                            <div class="relative">
+                                <img src="${product.image}" alt="${product.title}" class="w-full h-64 object-cover">
+                                <span class="absolute top-4 right-4 bg-gradient-to-r from-darkgreen to-sage text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">THC < 0,3%</span>
+                                ${discount > 0 ? `<span class="absolute top-4 left-4 promo-badge text-xs font-bold px-4 py-2 rounded-full animate-pulse">-${discount}%</span>` : ''}
+                                ${product.tags.includes('nouveauté') ? `<span class="absolute bottom-4 left-4 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">✨ Nouveauté</span>` : ''}
+                            </div>
+                            <div class="p-6 bg-white">
+                                <h3 class="font-heading text-xl font-bold text-darkgreen mb-2">${product.title}</h3>
+                                <p class="text-gray-700 text-sm mb-4 font-medium">Produit premium de qualité supérieure.</p>
+                                <div class="flex items-center justify-between mb-4">
+                                    ${product.compare_at_price ? `<span class="text-gray-400 line-through text-sm">${(product.compare_at_price/100).toFixed(2)}€</span>` : ''}
+                                    <span class="font-heading text-2xl font-bold text-darkgreen">${(product.price/100).toFixed(2)}€</span>
+                                </div>
+                                <button onclick="event.preventDefault(); addToCart(${product.id})" class="w-full bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-bold px-6 py-3 rounded-lg transition duration-300 shadow-lg transform hover:scale-105">
+                                    Ajouter au panier
+                                </button>
+                            </div>
+                        </a>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        async function addToCart(productId, variant = null, quantity = 1) {
+            // Charger le produit depuis l'API
+            try {
+                const response = await fetch(`/api/products`);
+                const products = await response.json();
+                const product = products.find(p => p.id === productId);
+                
+                if (product && typeof cartManager !== 'undefined') {
+                    // Utiliser la variante fournie ou la première option par défaut
+                    const selectedVariant = variant || (product.quantityOptions ? product.quantityOptions[0] : null);
+                    cartManager.addToCart(product, selectedVariant, quantity);
+                } else {
+                    // Fallback
+                    const cartCount = document.getElementById('cart-count');
+                    let count = parseInt(cartCount.textContent) || 0;
+                    cartCount.textContent = count + quantity;
+                    cartCount.style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Erreur ajout au panier:', error);
+            }
+        }
+
+        // Newsletter form
+        const newsletterForm = document.getElementById('newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Merci pour votre inscription !');
+            });
+        }
+
+        // Charger au démarrage
+        loadPromoProducts();
+        loadFleurs();
+        loadResines();
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{% comment %}
+  Barre d'outils pour les collections (tri, vue)
+{% endcomment %}
+
+<div class="collection-toolbar">
+  <div class="toolbar-results">
+    <span>{{ collection.products_count }} produit{{ collection.products_count | pluralize: '', 's' }}</span>
+  </div>
+
+  <div class="toolbar-actions">
+    <label for="sort-by" class="toolbar-label">Trier par :</label>
+    <select id="sort-by" name="sort_by" class="sort-select">
+      <option value="manual">Recommandés</option>
+      <option value="price-ascending">Prix croissant</option>
+      <option value="price-descending">Prix décroissant</option>
+      <option value="title-ascending">Nom A-Z</option>
+      <option value="title-descending">Nom Z-A</option>
+      <option value="created-ascending">Plus anciens</option>
+      <option value="created-descending">Plus récents</option>
+      <option value="best-selling">Meilleures ventes</option>
+    </select>
+  </div>
+</div>
+
+<style>
+  .collection-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .toolbar-results {
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .toolbar-label {
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+
+  .sort-select {
+    padding: 0.5rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .sort-select:hover {
+    border-color: var(--color-primary);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sortSelect = document.getElementById('sort-by');
+    
+    if (sortSelect) {
+      // Récupérer le tri actuel depuis l'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const currentSort = urlParams.get('sort_by');
+      if (currentSort) {
+        sortSelect.value = currentSort;
+      }
+
+      // Changer le tri
+      sortSelect.addEventListener('change', function() {
+        const newSort = this.value;
+        const url = new URL(window.location.href);
+        url.searchParams.set('sort_by', newSort);
+        window.location.href = url.toString();
+      });
+    }
+  });
+</script>
+

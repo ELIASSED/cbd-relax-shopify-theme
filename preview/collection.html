@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - CBD Relax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Graphik Font - Alternative gratuite Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Regular.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Medium.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Semibold.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Semibold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Bold.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342'
+                    },
+                    fontFamily: {
+                        heading: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-anthracite bg-offwhite">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-sage rounded-full flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading text-2xl font-bold text-darkgreen">CBD Relax</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center" style="display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collection Page -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="mb-8">
+            <h1 class="font-heading text-4xl font-bold text-darkgreen mb-4">Notre Boutique</h1>
+            <p class="text-lg text-gray-600">Découvrez notre sélection de produits CBD de qualité premium</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Filters Sidebar -->
+            <aside class="lg:col-span-1">
+                <div class="bg-white rounded-2xl p-6 shadow-md sticky top-24">
+                    <h3 class="font-heading text-xl font-bold text-darkgreen mb-6">Filtrer par</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-heading font-semibold text-darkgreen mb-3">Type de produit</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-type" value="huiles" data-category="huiles" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Huiles CBD</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-type" value="fleurs" data-category="fleurs" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Fleurs</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-type" value="resines" data-category="resines" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Résines</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-type" value="vapes" data-category="vapes" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Vapes</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-type" value="bonbons" data-category="bonbons" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Bonbons</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="font-heading font-semibold text-darkgreen mb-3">Taux de CBD</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-cbd" value="0-5" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">0% - 5%</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-cbd" value="5-10" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">5% - 10%</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-cbd" value="10-20" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">10% - 20%</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-cbd" value="20-30" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">20% - 30%</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-cbd" value="30+" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">30% et plus</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="font-heading font-semibold text-darkgreen mb-3">Prix</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-price" value="0-20" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Moins de 20€</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-price" value="20-40" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">20€ - 40€</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-price" value="40-60" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">40€ - 60€</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="mr-2 filter-price" value="60+" style="accent-color: #9BBF8A;">
+                                <span class="text-gray-600">Plus de 60€</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="apply-filters" class="w-full bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-bold py-3 px-6 rounded-xl transition duration-300 shadow-lg mb-3">
+                        Appliquer les filtres
+                    </a>
+                    <button id="reset-filters" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-6 rounded-xl transition duration-300">
+                        Réinitialiser
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="lg:col-span-3">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-gray-600 font-semibold"><span id="product-count">0</span> produit<span id="product-count-plural">s</span></p>
+                    <select id="sort-select" class="border-2 border-gray-200 rounded-lg px-4 py-2 focus:border-sage focus:outline-none">
+                        <option value="recommended">Trier par : Recommandés</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="name-asc">Nom A-Z</option>
+                        <option value="name-desc">Nom Z-A</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="collection-products">
+                    <!-- Produits chargés via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-anthracite text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© 2024 CBD Relax. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/cart.js"></script>
+    <script>
+        let allProducts = [];
+        let filteredProducts = [];
+
+        // Charger tous les produits
+        async function loadAllProducts() {
+            try {
+                const category = new URLSearchParams(window.location.search).get('category') || '';
+                const url = category ? `/api/categories/${category}` : '/api/products';
+                const response = await fetch(url);
+                allProducts = await response.json();
+                filteredProducts = [...allProducts];
+                applyFilters();
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Filtrer les produits
+        function applyFilters() {
+            const selectedTypes = Array.from(document.querySelectorAll('.filter-type:checked')).map(cb => cb.dataset.category);
+            const selectedCBD = Array.from(document.querySelectorAll('.filter-cbd:checked')).map(cb => cb.value);
+            const selectedPrices = Array.from(document.querySelectorAll('.filter-price:checked')).map(cb => cb.value);
+            const sortValue = document.getElementById('sort-select').value;
+
+            // Filtrer par type
+            if (selectedTypes.length > 0) {
+                filteredProducts = allProducts.filter(product => 
+                    selectedTypes.includes(product.category)
+                );
+            } else {
+                filteredProducts = [...allProducts];
+            }
+
+            // Filtrer par CBD
+            if (selectedCBD.length > 0) {
+                filteredProducts = filteredProducts.filter(product => {
+                    const cbd = product.cbd || 0;
+                    return selectedCBD.some(range => {
+                        if (range === '0-5') return cbd >= 0 && cbd <= 5;
+                        if (range === '5-10') return cbd > 5 && cbd <= 10;
+                        if (range === '10-20') return cbd > 10 && cbd <= 20;
+                        if (range === '20-30') return cbd > 20 && cbd <= 30;
+                        if (range === '30+') return cbd > 30;
+                        return false;
+                    });
+                });
+            }
+
+            // Filtrer par prix
+            if (selectedPrices.length > 0) {
+                filteredProducts = filteredProducts.filter(product => {
+                    const price = product.price / 100; // Convertir en euros
+                    return selectedPrices.some(range => {
+                        if (range === '0-20') return price < 20;
+                        if (range === '20-40') return price >= 20 && price < 40;
+                        if (range === '40-60') return price >= 40 && price < 60;
+                        if (range === '60+') return price >= 60;
+                        return false;
+                    });
+                });
+            }
+
+            // Trier les produits
+            sortProducts(sortValue);
+
+            // Afficher les produits
+            displayProducts();
+        }
+
+        // Trier les produits
+        function sortProducts(sortValue) {
+            switch(sortValue) {
+                case 'price-asc':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    filteredProducts.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                case 'name-desc':
+                    filteredProducts.sort((a, b) => b.title.localeCompare(a.title));
+                    break;
+                default: // recommended
+                    // Garder l'ordre original
+                    break;
+            }
+        }
+
+        // Afficher les produits
+        function displayProducts() {
+            const grid = document.getElementById('collection-products');
+            const countElement = document.getElementById('product-count');
+            const pluralElement = document.getElementById('product-count-plural');
+            
+            // Mettre à jour le compteur
+            const count = filteredProducts.length;
+            countElement.textContent = count;
+            pluralElement.textContent = count > 1 ? 's' : '';
+            
+            grid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-gray-400 text-6xl mb-4"></i>
+                        <h3 class="font-heading text-2xl font-bold text-gray-600 mb-2">Aucun produit trouvé</h3>
+                        <p class="text-gray-500">Essayez de modifier vos filtres</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const discount = product.compare_at_price ? Math.round((1 - product.price/product.compare_at_price) * 100) : 0;
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border-2 border-transparent hover:border-sage transform hover:-translate-y-2';
+                card.style.borderColor = product.colors ? product.colors.primary + '40' : 'transparent';
+                
+                const emoji = product.category === 'fleurs' ? '🌿' : 
+                             product.category === 'resines' ? '💎' :
+                             product.category === 'vapes' ? '💨' :
+                             product.category === 'bonbons' ? '🍬' : '💧';
+                
+                card.innerHTML = `
+                    <a href="/products/${product.slug}" class="block">
+                        <div class="relative">
+                            <img src="${product.image}" alt="${product.title}" class="w-full h-64 object-cover">
+                            <span class="absolute top-4 right-4 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg" style="background: ${product.colors ? product.colors.secondary : '#9BBF8A'};">THC < 0,3%</span>
+                            ${discount > 0 ? `<span class="absolute top-4 left-4 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg animate-pulse" style="background: ${product.colors ? product.colors.accent : '#FF6B35'};">-${discount}%</span>` : ''}
+                            ${product.tags && product.tags.includes('nouveauté') ? `<span class="absolute bottom-4 left-4 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg" style="background: ${product.colors ? product.colors.accent : '#FF6B35'};">✨ Nouveauté</span>` : ''}
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-heading text-xl font-bold" style="color: ${product.colors ? product.colors.primary : '#2D5016'};">${product.title}</h3>
+                                <span class="text-xl">${emoji}</span>
+                            </div>
+                            <p class="text-gray-700 text-sm mb-2 font-medium">${product.type || 'Produit premium'}</p>
+                            ${product.cbd ? `<p class="text-xs text-gray-600 mb-4">CBD: ${product.cbd}%</p>` : ''}
+                            <div class="flex items-center justify-between mt-4">
+                                ${product.compare_at_price ? `<span class="text-gray-400 line-through text-sm">${(product.compare_at_price/100).toFixed(2)}€</span>` : ''}
+                                <span class="font-heading text-2xl font-bold" style="color: ${product.colors ? product.colors.primary : '#2D5016'};">${(product.price/100).toFixed(2)}€</span>
+                            </div>
+                            <a href="/products/${product.slug}" class="block mt-4 w-full text-white font-bold px-6 py-3 rounded-lg transition duration-300 shadow-lg transform hover:scale-105 text-center" style="background: linear-gradient(135deg, ${product.colors ? product.colors.primary : '#7CB342'} 0%, ${product.colors ? product.colors.secondary : '#9BBF8A'} 100%);">
+                                Voir le produit
+                            </a>
+                        </div>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Event listeners
+        document.getElementById('apply-filters').addEventListener('click', applyFilters);
+        document.getElementById('reset-filters').addEventListener('click', () => {
+            // Réinitialiser tous les checkboxes
+            document.querySelectorAll('.filter-type, .filter-cbd, .filter-price').forEach(cb => cb.checked = false);
+            document.getElementById('sort-select').value = 'recommended';
+            applyFilters();
+        });
+
+        // Appliquer les filtres automatiquement quand on change les checkboxes
+        document.querySelectorAll('.filter-type, .filter-cbd, .filter-price').forEach(checkbox => {
+            checkbox.addEventListener('change', applyFilters);
+        });
+
+        // Appliquer le tri quand on change le select
+        document.getElementById('sort-select').addEventListener('change', applyFilters);
+
+        // Initialiser
+        loadAllProducts();
+    </script>
+</body>
+</html>

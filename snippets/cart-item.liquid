@@ -1,0 +1,129 @@
+{% comment %}
+  Item du panier
+{% endcomment %}
+
+<div class="cart-item">
+  <div class="cart-item-image">
+    <img 
+      src="{{ item.image | img_url: '200x' }}" 
+      alt="{{ item.title }}"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="cart-item-details">
+    <h3 class="cart-item-title">
+      <a href="{{ item.url }}">{{ item.title }}</a>
+    </h3>
+    {% unless item.product.has_only_default_variant %}
+      <p class="cart-item-variant">{{ item.variant.title }}</p>
+    {% endunless %}
+    <div class="cart-item-price">
+      {{ item.final_price | money }}
+    </div>
+  </div>
+
+  <div class="cart-item-quantity">
+    <input 
+      type="number" 
+      name="updates[]" 
+      value="{{ item.quantity }}" 
+      min="0"
+      data-line-item-key="{{ item.key }}"
+      class="quantity-input"
+    >
+  </div>
+
+  <div class="cart-item-total">
+    {{ item.final_line_price | money }}
+  </div>
+
+  <div class="cart-item-remove">
+    <a 
+      href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
+      class="remove-btn"
+      aria-label="Retirer du panier"
+    >
+      ×
+    </a>
+  </div>
+</div>
+
+<style>
+  .cart-item {
+    display: grid;
+    grid-template-columns: 100px 2fr 150px 100px 50px;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    align-items: center;
+  }
+
+  .cart-item-image img {
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  .cart-item-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cart-item-title a {
+    color: var(--color-text);
+    transition: color 0.3s;
+  }
+
+  .cart-item-title a:hover {
+    color: var(--color-primary);
+  }
+
+  .cart-item-variant {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 0.5rem;
+  }
+
+  .cart-item-price {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .cart-item-quantity input {
+    width: 80px;
+    padding: 0.5rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .cart-item-total {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .remove-btn {
+    font-size: 2rem;
+    color: #999;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .remove-btn:hover {
+    color: #e74c3c;
+  }
+
+  @media (max-width: 768px) {
+    .cart-item {
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+    }
+
+    .cart-item-quantity,
+    .cart-item-total,
+    .cart-item-remove {
+      grid-column: 2;
+    }
+  }
+</style>
+

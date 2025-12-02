@@ -1,0 +1,24 @@
+{
+  "name": "cbd-relax-theme",
+  "version": "1.0.0",
+  "description": "Thème Shopify CBD Relax - Serveur de développement local",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve": "http-server -p 3000 -o"
+  },
+  "keywords": [
+    "shopify",
+    "theme",
+    "cbd"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "http-server": "^14.1.1"
+  },
+  "devDependencies": {}
+}
+

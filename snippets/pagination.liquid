@@ -1,0 +1,99 @@
+{% comment %}
+  Pagination pour les collections
+{% endcomment %}
+
+{% if paginate.pages > 1 %}
+  <nav class="pagination" role="navigation" aria-label="Pagination">
+    <ul class="pagination-list">
+      {% if paginate.previous %}
+        <li>
+          <a href="{{ paginate.previous.url }}" class="pagination-link pagination-prev" aria-label="Page précédente">
+            ← Précédent
+          </a>
+        </li>
+      {% endif %}
+
+      {% for part in paginate.parts %}
+        {% if part.is_link %}
+          <li>
+            <a href="{{ part.url }}" class="pagination-link">{{ part.title }}</a>
+          </li>
+        {% else %}
+          {% if part.title == paginate.current_page %}
+            <li>
+              <span class="pagination-link pagination-current" aria-current="page">{{ part.title }}</span>
+            </li>
+          {% else %}
+            <li>
+              <span class="pagination-link pagination-ellipsis">{{ part.title }}</span>
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% if paginate.next %}
+        <li>
+          <a href="{{ paginate.next.url }}" class="pagination-link pagination-next" aria-label="Page suivante">
+            Suivant →
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+
+<style>
+  .pagination {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .pagination-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+
+  .pagination-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .pagination-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .pagination-current {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+
+  .pagination-ellipsis {
+    border: none;
+    cursor: default;
+  }
+
+  .pagination-ellipsis:hover {
+    border: none;
+    color: var(--color-text);
+  }
+</style>
+

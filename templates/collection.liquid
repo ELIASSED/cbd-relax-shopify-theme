@@ -1,0 +1,68 @@
+{% comment %}
+  Template Collection - Design Premium
+{% endcomment %}
+
+<div class="collection-page bg-secondary min-h-screen">
+  <!-- Hero Section -->
+  <div class="relative bg-primary-dark text-white py-16 mb-12 overflow-hidden">
+    <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1603965869613-95d61c581619?auto=format&fit=crop&q=80')] bg-cover bg-center"></div>
+    <div class="container relative z-10 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="max-w-2xl mx-auto text-lg opacity-90 leading-relaxed">
+          {{ collection.description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container px-4 pb-16">
+    <div class="collection-layout grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Sidebar avec filtres -->
+      <aside class="lg:col-span-3">
+        <div class="sticky top-24">
+          {% render 'collection-filters', collection: collection %}
+        </div>
+      </aside>
+
+      <!-- Grille de produits -->
+      <div class="lg:col-span-9">
+        {% render 'collection-toolbar', collection: collection %}
+        
+        <div class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+          {% for product in collection.products %}
+            <div class="h-full">
+              {% render 'product-card', product: product %}
+            </div>
+          {% else %}
+            <div class="col-span-full text-center py-12 bg-white rounded-xl shadow-sm">
+              <p class="text-xl text-text-light">Aucun produit trouvé dans cette collection.</p>
+              <a href="/collections/all" class="inline-block mt-4 text-primary font-bold hover:underline">Voir tous les produits</a>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="mt-12">
+            {% render 'pagination', paginate: paginate %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Custom Grid Layout overrides if needed */
+  .collection-layout {
+    display: grid;
+    gap: 2rem;
+  }
+  
+  @media (min-width: 1024px) {
+    .collection-layout {
+      grid-template-columns: 280px 1fr;
+    }
+  }
+</style>
+

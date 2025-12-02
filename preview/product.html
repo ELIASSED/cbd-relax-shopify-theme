@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangerine Dream - CBD Relax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/cart.js"></script>
+    <!-- Graphik Font - Alternative gratuite Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Regular.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Medium.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Medium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Semibold.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Semibold.woff') format('woff');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Graphik';
+            src: url('/assets/fonts/Graphik-Bold.woff2') format('woff2'),
+                 url('/assets/fonts/Graphik-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        /* Textures et effets visuels premium */
+        body {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(155, 191, 138, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(45, 80, 22, 0.03) 0%, transparent 50%),
+                linear-gradient(135deg, #FAFAF8 0%, #FFFBF0 100%);
+            background-attachment: fixed;
+        }
+        
+        /* Texture grain subtile */
+        #product-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Glassmorphism pour les cartes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Effet de profondeur pour les cartes de quantité */
+        .quantity-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(155, 191, 138, 0.2);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quantity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .quantity-card:hover::before {
+            left: 100%;
+        }
+        
+        .quantity-card.selected {
+            border-color: var(--product-primary);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.12),
+                0 4px 16px rgba(0, 0, 0, 0.08),
+                0 0 0 4px rgba(var(--product-primary-rgb, 124, 179, 66), 0.15),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        /* Gradient animé pour le bouton */
+        .gradient-button {
+            background: linear-gradient(135deg, var(--product-primary) 0%, var(--product-secondary) 50%, var(--product-primary) 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            box-shadow: 
+                0 8px 24px rgba(0, 0, 0, 0.15),
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .gradient-button:hover::before {
+            left: 100%;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Image avec effet de profondeur */
+        .product-image-container {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                0 8px 24px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .product-image-container::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--product-primary), var(--product-secondary));
+            opacity: 0.1;
+            border-radius: inherit;
+            z-index: -1;
+            filter: blur(20px);
+        }
+        
+        /* Tags avec effet de texture */
+        .product-tag {
+            background: linear-gradient(135deg, var(--product-secondary) 0%, var(--product-primary) 100%);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+        }
+        
+        /* Propriétés avec effet glassmorphism */
+        .properties-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(var(--product-primary-rgb, 124, 179, 66), 0.2);
+            box-shadow: 
+                0 8px 24px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Section description avec texture */
+        .description-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.1),
+                0 4px 16px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342',
+                        darkorange: '#E65100'
+                    },
+                    fontFamily: {
+                        heading: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Graphik', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-anthracite bg-offwhite">
+    <!-- Trust Bar -->
+    <div class="bg-darkgreen text-white py-2 text-center text-xs md:text-sm font-semibold">
+        <div class="container mx-auto px-4">
+            <span>🚚 Livraison point relais offerte dès 60€</span>
+            <span class="hidden md:inline-block mx-4">|</span>
+            <span class="hidden md:inline-block">✅ 1g d'échantillon dans chaque commande !</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-sage">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2 hover:opacity-80 transition duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading text-2xl md:text-3xl font-bold text-darkgreen">CBD Relax</span>
+                </a>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4 py-3">
+            <nav class="text-sm">
+                <a href="/" class="text-gray-600 hover:text-darkgreen">ACCUEIL</a>
+                <span class="mx-2 text-gray-400">></span>
+                <a href="/collection" class="text-gray-600 hover:text-darkgreen">FLEURS CBD</a>
+                <span class="mx-2 text-gray-400">></span>
+                <span class="text-darkgreen font-semibold">TANGERINE DREAM</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Product Page - Inspired by Tealer Lab -->
+    <div id="product-page" class="min-h-screen" style="background: linear-gradient(135deg, var(--product-bg-color, #FFF5E6) 0%, var(--product-bg-color-light, #FFFBF0) 100%);">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- Left Column - Product Info -->
+                <div class="space-y-6 flex flex-col">
+                    <!-- Product Title -->
+                    <div class="flex items-center justify-between gap-4">
+                        <button id="prev-product" class="text-darkgreen hover:text-sage transition transform hover:scale-110 flex-shrink-0">
+                            <i class="fas fa-chevron-left text-2xl"></i>
+                        </button>
+                        <h1 id="product-title" class="font-heading text-4xl md:text-5xl font-bold flex items-center gap-3 flex-1 justify-center text-center" style="color: var(--product-primary, #2D5016);">
+                            <span id="product-title-text"></span>
+                            <i class="fas fa-leaf text-sage"></i>
+                        </h1>
+                        <button id="next-product" class="text-darkgreen hover:text-sage transition transform hover:scale-110 flex-shrink-0">
+                            <i class="fas fa-chevron-right text-2xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Description -->
+                    <p id="product-description" class="text-lg text-gray-700 leading-relaxed font-medium">
+                        Chargement...
+                    </p>
+
+                    <!-- Tags -->
+                    <div id="product-tags" class="flex flex-wrap gap-3">
+                        <!-- Tags chargés dynamiquement -->
+                    </div>
+
+                    <!-- Quantity Options -->
+                    <div class="space-y-4">
+                        <h3 class="font-heading text-xl font-bold text-center" style="color: var(--product-primary, #2D5016);">Choisissez votre quantité :</h3>
+                        
+                        <div id="quantity-options" class="grid grid-cols-2 gap-3 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar">
+                            <!-- Options chargées dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <style>
+                        .custom-scrollbar::-webkit-scrollbar {
+                            width: 6px;
+                        }
+                        .custom-scrollbar::-webkit-scrollbar-track {
+                            background: #f1f1f1;
+                            border-radius: 10px;
+                        }
+                        .custom-scrollbar::-webkit-scrollbar-thumb {
+                            background: var(--product-primary, #7CB342);
+                            border-radius: 10px;
+                        }
+                        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                            background: var(--product-secondary, #9BBF8A);
+                        }
+                    </style>
+
+                    <!-- Shipping Info -->
+                    <div class="bg-white/80 rounded-xl p-4 border-2 border-sage/30">
+                        <p class="text-sm text-gray-700 font-medium">
+                            <i class="fas fa-truck text-sage mr-2"></i>
+                            Livraison offerte à partir de 69€ d'achat • Livraison entre le 21/11 et le 26/11 • Livraison le 26/11
+                        </p>
+                    </div>
+
+                    <!-- Add to Cart Button -->
+                    <div class="space-y-4">
+                        <button id="add-to-cart-btn" class="w-full text-white font-heading font-bold py-5 px-8 rounded-xl transition duration-300 shadow-xl transform hover:scale-105 text-lg relative" style="background: linear-gradient(135deg, var(--product-primary, #7CB342) 0%, var(--product-secondary, #9BBF8A) 100%);">
+                            <span class="absolute top-2 right-2 text-white text-xs font-bold px-2 py-1 rounded" style="background: var(--product-accent, #FF6B35);">PROMO</span>
+                            <div class="flex items-center justify-center gap-3">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>AJOUTER AU PANIER</span>
+                                <span id="selected-price" class="bg-white/20 px-3 py-1 rounded">0,00€</span>
+                            </div>
+                        </a>
+
+                  
+                        </a>
+                    </div>
+
+                    <!-- Properties -->
+                    <div class="bg-white rounded-xl p-6 shadow-md" style="border: 2px solid var(--product-primary, #7CB342);;">
+                        <h3 class="font-heading text-xl font-bold mb-4" style="color: var(--product-primary, #2D5016);">PROPRIÉTÉS</h3>
+                        <div id="product-properties" class="grid grid-cols-2 gap-4">
+                            <!-- Propriétés chargées dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Product Image -->
+                <div class="relative">
+                    <div class="sticky top-24">
+                        <div id="product-image" class="bg-white rounded-2xl p-8 shadow-2xl" style="border: 4px solid var(--product-primary, #7CB342);;">
+                            <div class="relative">
+                                <img src="" alt="" class="w-full rounded-xl mb-4" id="product-main-image">
+                              
+                            </div>
+                            
+                            <!-- Customer Reviews -->
+                            <div class="mt-6 pt-6 border-t border-gray-200">
+                                <h3 class="font-heading text-lg font-bold text-darkgreen mb-4">AVIS CLIENTS</h3>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="flex text-gold">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600">(0 avis)</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">SOYEZ LE PREMIER À ÉCRIRE UN AVIS</p>
+                                <button class="text-lightgreen hover:text-darkgreen font-semibold text-sm flex items-center gap-2">
+                                    <i class="fas fa-edit"></i>
+                                    ÉCRIRE UN AVIS
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Description Section -->
+            <div class="mt-12 bg-white rounded-2xl p-8 shadow-md">
+                <h2 class="font-heading text-3xl font-bold text-darkgreen mb-6">Description détaillée</h2>
+                <div class="prose max-w-none text-gray-700 space-y-4">
+                    <p id="detailed-description" class="text-lg leading-relaxed">
+                        Chargement...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Related Products Section - Like Tealer Lab -->
+            <div class="mt-12">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-heading text-3xl font-bold" style="color: var(--product-primary, #2D5016);">Vous pourriez aussi aimer</h2>
+                    <a href="/collection" class="text-sm font-semibold hover:underline" style="color: var(--product-primary, #2D5016);">
+                        Voir tout <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div id="related-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Produits similaires chargés dynamiquement -->
+                    <div class="col-span-full text-center py-8">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto" style="border-color: var(--product-primary, #2D5016);"></div>
+                        <p class="mt-4 text-gray-600">Chargement des produits similaires...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-anthracite text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© 2024 CBD Relax. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentProduct = null;
+        let allProducts = [];
+        let currentProductIndex = 0;
+        let selectedOption = null;
+
+        function formatPrice(price) {
+            return price.toFixed(2).replace('.', ',') + '€';
+        }
+
+        // Charger le produit depuis l'URL
+        async function loadProduct() {
+            const slug = window.location.pathname.split('/').pop() || 'tangerine-dream';
+            
+            try {
+                const response = await fetch(`/api/products/${slug}`);
+                if (!response.ok) {
+                    // Si le produit n'existe pas, charger le premier
+                    const allResponse = await fetch('/api/products');
+                    allProducts = await allResponse.json();
+                    currentProduct = allProducts[0];
+                    currentProductIndex = 0;
+                } else {
+                    currentProduct = await response.json();
+                    // Charger tous les produits pour la navigation
+                    const allResponse = await fetch('/api/products');
+                    allProducts = await allResponse.json();
+                    currentProductIndex = allProducts.findIndex(p => p.slug === currentProduct.slug);
+                }
+                
+                renderProduct();
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Appliquer les couleurs du produit
+        function applyProductColors(product) {
+            const root = document.documentElement;
+            root.style.setProperty('--product-primary', product.colors.primary);
+            root.style.setProperty('--product-secondary', product.colors.secondary);
+            root.style.setProperty('--product-accent', product.colors.accent);
+            root.style.setProperty('--product-bg-color', product.colors.bg);
+            root.style.setProperty('--product-bg-color-light', product.colors.bg + '80');
+        }
+
+        // Rendre le produit
+        function renderProduct() {
+            if (!currentProduct) return;
+
+            applyProductColors(currentProduct);
+            selectedOption = currentProduct.quantityOptions[0];
+
+            // Titre
+            const titleTextElement = document.getElementById('product-title-text');
+            if (titleTextElement) {
+                titleTextElement.textContent = currentProduct.title;
+            }
+            document.getElementById('product-title').style.color = currentProduct.colors.primary;
+
+            // Description
+            document.getElementById('product-description').textContent = currentProduct.description;
+
+            // Tags
+            const tagsContainer = document.getElementById('product-tags');
+            tagsContainer.innerHTML = currentProduct.tags.map(tag => 
+                `<span class="text-white px-4 py-2 rounded-full text-sm font-bold" style="background: ${currentProduct.colors.secondary};">${tag}</span>`
+            ).join('');
+
+            // Propriétés
+            const propertiesContainer = document.getElementById('product-properties');
+            propertiesContainer.innerHTML = currentProduct.properties.map(prop => `
+                <div class="flex items-center gap-3 p-3 bg-offwhite rounded-lg">
+                    <i class="fas fa-check-circle text-xl" style="color: ${currentProduct.colors.primary};"></i>
+                    <span class="font-semibold text-gray-800">${prop}</span>
+                </div>
+            `).join('');
+
+            // Options de quantité
+            renderQuantityOptions();
+
+            // Image
+            const img = document.getElementById('product-main-image');
+            if (img) {
+                img.src = currentProduct.image;
+                img.alt = currentProduct.title;
+            }
+            
+            // Mettre à jour le style de la bordure de l'image
+            const imageContainer = document.getElementById('product-image');
+            if (imageContainer) {
+                imageContainer.style.borderColor = currentProduct.colors.primary;
+            }
+
+            // Description détaillée
+            const detailedDesc = document.getElementById('detailed-description');
+            if (detailedDesc) {
+                detailedDesc.innerHTML = `
+                    <strong>${currentProduct.title}</strong> est ${currentProduct.description.toLowerCase()}
+                    <h3 class="font-heading text-xl font-bold mt-6 mb-3" style="color: ${currentProduct.colors.primary};">Caractéristiques</h3>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li><strong>Taux de CBD :</strong> ${currentProduct.cbd}%${currentProduct.cbd >= 20 ? ' - Un des plus élevés du marché' : ''}</li>
+                        <li><strong>Taux de THC :</strong> < 0,3% - Conforme à la législation française</li>
+                        <li><strong>Type :</strong> ${currentProduct.type}</li>
+                        ${currentProduct.category === 'fleurs' ? '<li><strong>Culture :</strong> Indoor - Qualité premium garantie</li>' : ''}
+                        <li><strong>Effets :</strong> ${currentProduct.properties.join(' et ').toLowerCase()}</li>
+                    </ul>
+                    <h3 class="font-heading text-xl font-bold mt-6 mb-3" style="color: ${currentProduct.colors.primary};">Conseils d'utilisation</h3>
+                    <p class="leading-relaxed">
+                        ${currentProduct.category === 'fleurs' ? 'Cette fleur CBD peut être consommée en infusion, vaporisée ou utilisée pour préparer vos propres produits.' : 
+                          currentProduct.category === 'resines' ? 'Cette résine CBD peut être consommée en vaporisation ou mélangée à vos préparations. Qualité artisanale garantie.' :
+                          currentProduct.category === 'vapes' ? 'Cet e-liquide CBD est prêt à l\'emploi. Compatible avec tous les vaporisateurs standards.' :
+                          currentProduct.category === 'bonbons' ? 'Ces bonbons CBD sont prêts à consommer. Parfait pour une consommation discrète et agréable.' :
+                          'Cette huile CBD peut être prise par voie sublinguale ou ajoutée à vos préparations. Qualité premium garantie.'}
+                        Pour une expérience optimale, nous recommandons de conserver le produit dans un endroit frais et sec, à l'abri de la lumière.
+                    </p>
+                `;
+            }
+
+            // Charger les produits similaires
+            loadRelatedProducts();
+
+            // Mettre à jour l'URL sans recharger
+            window.history.pushState({}, '', `/products/${currentProduct.slug}`);
+        }
+
+        // Charger les produits similaires
+        async function loadRelatedProducts() {
+            if (!currentProduct) return;
+
+            try {
+                // Récupérer les produits de la même catégorie (exclure le produit actuel)
+                const response = await fetch('/api/products');
+                const allProductsData = await response.json();
+                
+                // Filtrer : même catégorie mais pas le produit actuel
+                let relatedProducts = allProductsData.filter(p => 
+                    p.category === currentProduct.category && p.id !== currentProduct.id
+                );
+
+                // Si moins de 4 produits dans la même catégorie, ajouter d'autres produits populaires
+                if (relatedProducts.length < 4) {
+                    const otherProducts = allProductsData
+                        .filter(p => p.id !== currentProduct.id && p.category !== currentProduct.category)
+                        .slice(0, 4 - relatedProducts.length);
+                    relatedProducts = [...relatedProducts, ...otherProducts];
+                }
+
+                // Prendre les 4 premiers
+                relatedProducts = relatedProducts.slice(0, 4);
+
+                // Afficher les produits similaires
+                displayRelatedProducts(relatedProducts);
+            } catch (error) {
+                console.error('Erreur lors du chargement des produits similaires:', error);
+                const container = document.getElementById('related-products');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-8">
+                            <p class="text-gray-600">Erreur lors du chargement des produits similaires</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Afficher les produits similaires
+        function displayRelatedProducts(products) {
+            const container = document.getElementById('related-products');
+            if (!container) return;
+            
+            if (products.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <p class="text-gray-600">Aucun produit similaire disponible</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = products.map(product => {
+                const discount = product.compare_at_price ? Math.round((1 - product.price/product.compare_at_price) * 100) : 0;
+                const emoji = product.category === 'fleurs' ? '🌿' : 
+                             product.category === 'resines' ? '💎' :
+                             product.category === 'vapes' ? '💨' :
+                             product.category === 'bonbons' ? '🍬' : '💧';
+                
+                return `
+                    <a href="/products/${product.slug}" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-2 border-transparent hover:border-sage" style="border-color: ${product.colors ? product.colors.primary + '40' : 'transparent'};">
+                        <div class="relative">
+                            <img src="${product.image}" alt="${product.title}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                            ${discount > 0 ? `<span class="absolute top-3 left-3 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg animate-pulse" style="background: ${product.colors ? product.colors.accent : '#FF6B35'};">-${discount}%</span>` : ''}
+                            <span class="absolute top-3 right-3 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg" style="background: ${product.colors ? product.colors.secondary : '#9BBF8A'};">THC < 0,3%</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-heading text-lg font-bold line-clamp-1" style="color: ${product.colors ? product.colors.primary : '#2D5016'};">${product.title}</h3>
+                                <span class="text-lg">${emoji}</span>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2 line-clamp-1">${product.type}</p>
+                            ${product.cbd ? `<p class="text-xs text-gray-500 mb-3">CBD: ${product.cbd}%</p>` : ''}
+                            <div class="flex items-center justify-between">
+                                ${product.compare_at_price ? `<span class="text-gray-400 line-through text-xs">${(product.compare_at_price/100).toFixed(2)}€</span>` : ''}
+                                <span class="font-heading text-xl font-bold" style="color: ${product.colors ? product.colors.primary : '#2D5016'};">${(product.price/100).toFixed(2)}€</span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderQuantityOptions() {
+            if (!currentProduct) return;
+            
+            // Déterminer si on affiche en unités ou en grammes
+            const isUnitBased = ['bonbons', 'vapes', 'huiles'].includes(currentProduct.category);
+            
+            // Debug log
+            console.log('Product category:', currentProduct.category);
+            console.log('Is unit based:', isUnitBased);
+            
+            const pricePerText = isUnitBased ? '/unité' : '/g';
+            
+            const container = document.getElementById('quantity-options');
+            container.innerHTML = currentProduct.quantityOptions.map((option, index) => {
+                const unitText = isUnitBased ? (option.qty === 1 ? 'unité' : 'unités') : 'G';
+                const pricePer = isUnitBased ? (option.pricePerUnit || option.price / option.qty) : (option.pricePerGram || option.price / option.qty);
+                const qtyDisplay = isUnitBased ? `${option.qty} ${unitText}` : `${option.qty}G`;
+                
+                return `
+                <div class="quantity-option ${index === 0 ? 'selected' : ''} bg-white rounded-lg p-4 border-2 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col justify-between" 
+                     data-qty="${option.qty}" 
+                     data-price="${option.price}"
+                     onclick="selectQuantity(${index})"
+                     style="border-color: ${index === 0 ? currentProduct.colors.primary : '#e5e7eb'}; ${index === 0 ? `box-shadow: 0 0 0 3px ${currentProduct.colors.primary}20, 0 4px 12px ${currentProduct.colors.primary}15;` : ''}; min-height: 120px;">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-heading text-xl font-bold" style="color: ${currentProduct.colors.primary};">${qtyDisplay}</span>
+                                ${option.discount > 0 ? `<span class="text-white text-xs font-bold px-2 py-0.5 rounded" style="background: ${currentProduct.colors.accent};">-${option.discount}%</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center quantity-radio flex-shrink-0" style="border-color: ${index === 0 ? currentProduct.colors.primary : '#d1d5db'};">
+                            <div class="w-2.5 h-2.5 rounded-full ${index === 0 ? '' : 'hidden'} radio-dot" style="background: ${currentProduct.colors.primary};"></div>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-baseline gap-2 mb-1">
+                            <span class="text-gray-400 line-through text-sm">${formatPrice(option.originalPrice)}</span>
+                            <span class="font-heading text-2xl font-bold" style="color: ${currentProduct.colors.primary};">${formatPrice(option.price)}</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Soit: ${formatPrice(pricePer)}${pricePerText}</p>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            // Sélectionner la première option
+            selectQuantity(0);
+        }
+
+        function selectQuantity(index) {
+            selectedOption = currentProduct.quantityOptions[index];
+            
+            document.querySelectorAll('.quantity-option').forEach((el, i) => {
+                const radio = el.querySelector('.radio-dot');
+                if (i === index) {
+                    el.classList.add('selected');
+                    el.style.borderColor = currentProduct.colors.primary;
+                    el.style.boxShadow = `0 0 0 3px ${currentProduct.colors.primary}20, 0 4px 12px ${currentProduct.colors.primary}15`;
+                    radio.classList.remove('hidden');
+                } else {
+                    el.classList.remove('selected');
+                    el.style.borderColor = '#e5e7eb';
+                    el.style.boxShadow = 'none';
+                    radio.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('selected-price').textContent = formatPrice(selectedOption.price);
+        }
+
+        // Navigation entre produits
+        function navigateProduct(direction) {
+            currentProductIndex += direction;
+            if (currentProductIndex < 0) currentProductIndex = allProducts.length - 1;
+            if (currentProductIndex >= allProducts.length) currentProductIndex = 0;
+            
+            currentProduct = allProducts[currentProductIndex];
+            renderProduct();
+        }
+
+        // Add to cart
+        document.getElementById('add-to-cart-btn').addEventListener('click', function() {
+            if (!currentProduct || !selectedOption) return;
+            
+            // Ajouter au panier via CartManager
+            if (typeof cartManager !== 'undefined') {
+                cartManager.addToCart(currentProduct, selectedOption, 1);
+            } else {
+                // Fallback si cart.js n'est pas chargé
+                const isUnitBased = ['bonbons', 'vapes', 'huiles'].includes(currentProduct.category);
+                const unitText = isUnitBased ? (selectedOption.qty === 1 ? 'unité' : 'unités') : 'G';
+                const qtyText = isUnitBased ? `${selectedOption.qty} ${unitText}` : `${selectedOption.qty}G`;
+                alert(`Ajouté au panier : ${qtyText} de ${currentProduct.title} pour ${formatPrice(selectedOption.price)}`);
+            }
+        });
+
+        // Navigation
+        document.getElementById('prev-product').addEventListener('click', () => navigateProduct(-1));
+        document.getElementById('next-product').addEventListener('click', () => navigateProduct(1));
+
+        // Mettre à jour le compteur de panier au chargement
+        function updateCartCounter() {
+            if (typeof cartManager !== 'undefined') {
+                cartManager.updateCartUI();
+            }
+        }
+
+        // Initialize
+        loadProduct();
+        updateCartCounter();
+        
+        // Écouter les changements de panier
+        window.addEventListener('storage', updateCartCounter);
+    </script>
+</body>
+</html>

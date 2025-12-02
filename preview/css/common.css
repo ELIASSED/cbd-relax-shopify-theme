@@ -1,0 +1,68 @@
+/* Styles communs pour les pages preview */
+@font-face {
+    font-family: 'Graphik';
+    src: url('/assets/fonts/Graphik-Regular.woff2') format('woff2'),
+         url('/assets/fonts/Graphik-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Graphik';
+    src: url('/assets/fonts/Graphik-Medium.woff2') format('woff2'),
+         url('/assets/fonts/Graphik-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Graphik';
+    src: url('/assets/fonts/Graphik-Semibold.woff2') format('woff2'),
+         url('/assets/fonts/Graphik-Semibold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Graphik';
+    src: url('/assets/fonts/Graphik-Bold.woff2') format('woff2'),
+         url('/assets/fonts/Graphik-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    background: #FAFAF8;
+    color: #1A1A1A;
+}
+.text-anthracite {
+    color: #1A1A1A !important;
+}
+.bg-darkgreen {
+    background: #2D5016 !important;
+}
+.text-darkgreen {
+    color: #2D5016 !important;
+}
+.promo-badge {
+    background: linear-gradient(135deg, #FF6B35 0%, #E65100 100%);
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+.text-gray-600 {
+    color: #4A4A4A !important;
+}
+.text-gray-400 {
+    color: #6B6B6B !important;
+}
+#promo-carousel {
+    display: flex;
+    width: 300%;
+}
+#promo-carousel > div {
+    width: 33.333%;
+}
+

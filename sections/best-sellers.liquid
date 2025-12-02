@@ -1,0 +1,83 @@
+{% comment %}
+  Section Best Sellers pour la page d'accueil
+  Affiche les produits les plus vendus
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Best Sellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Nos Best-Sellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Nombre de produits",
+      "min": 2,
+      "max": 12,
+      "step": 2,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Best Sellers"
+    }
+  ]
+}
+{% endschema %}
+
+{% if section.settings.collection != blank %}
+  {% assign collection = collections[section.settings.collection] %}
+{% else %}
+  {% assign collection = collections.all %}
+{% endif %}
+
+<section class="best-sellers">
+  <div class="container">
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <div class="product-grid">
+      {% for product in collection.products limit: section.settings.products_count %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .best-sellers {
+    padding: 4rem 0;
+    background: var(--color-secondary);
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .product-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>
+

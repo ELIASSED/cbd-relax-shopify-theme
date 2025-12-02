@@ -1,0 +1,139 @@
+{% comment %}
+  Section Témoignages clients avec photos
+  Intégration avec Loox ou Judge.me
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Témoignages",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Ce que nos clients disent"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Témoignage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Nom du client"
+        },
+        {
+          "type": "textarea",
+          "id": "testimonial_text",
+          "label": "Texte du témoignage"
+        },
+        {
+          "type": "image_picker",
+          "id": "customer_photo",
+          "label": "Photo du client"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Note",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Témoignages"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    <div class="testimonials-grid">
+      {% for block in section.blocks %}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-rating">
+            {% for i in (1..block.settings.rating) %}
+              <span class="star">★</span>
+            {% endfor %}
+          </div>
+          <p class="testimonial-text">"{{ block.settings.testimonial_text }}"</p>
+          <div class="testimonial-author">
+            {% if block.settings.customer_photo != blank %}
+              <img 
+                src="{{ block.settings.customer_photo | img_url: '100x100' }}" 
+                alt="{{ block.settings.customer_name }}"
+                class="testimonial-photo"
+              >
+            {% endif %}
+            <span class="testimonial-name">{{ block.settings.customer_name }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Intégration Loox (si installé) -->
+    {% if shop.metafields.loox %}
+      <div class="loox-reviews" data-loox-aggregate=""></div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding: 4rem 0;
+    background: white;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    background: var(--color-secondary);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .testimonial-rating {
+    color: #FFD700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-text {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .testimonial-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testimonial-name {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+</style>
+

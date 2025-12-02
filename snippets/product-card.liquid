@@ -1,0 +1,207 @@
+{% comment %}
+  Carte produit Premium - Style Lab/Nature
+{% endcomment %}
+
+<div class="product-card group">
+  <a href="{{ product.url }}" class="product-card-link">
+    <div class="product-card-image">
+      {% if product.featured_image != blank %}
+        <img 
+          src="{{ product.featured_image | img_url: '600x' }}" 
+          alt="{{ product.title }}"
+          loading="lazy"
+          class="transition-transform duration-500 group-hover:scale-105"
+        >
+        {% if product.images[1] %}
+          <img 
+            src="{{ product.images[1] | img_url: '600x' }}" 
+            alt="{{ product.title }}"
+            loading="lazy"
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          >
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {% endif %}
+
+      <!-- Badges -->
+      <div class="absolute top-3 left-3 flex flex-col gap-2 z-10">
+        {% if product.compare_at_price > product.price %}
+          <span class="badge badge-sale">
+            -{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%
+          </span>
+        {% endif %}
+        {% if product.tags contains 'nouveauté' %}
+          <span class="badge badge-new">Nouveau</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="product-card-info">
+      <div class="mb-2">
+        <h3 class="product-card-title">{{ product.title }}</h3>
+        {% if product.metafields.reviews.rating.value != blank %}
+          <div class="flex items-center gap-1 text-sm text-muted">
+            <span class="text-accent">★</span>
+            <span>{{ product.metafields.reviews.rating.value }}</span>
+          </div>
+        {% endif %}
+      </div>
+      
+      <div class="product-card-price">
+        {% if product.compare_at_price > product.price %}
+          <span class="price-compare">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+        <span class="price-current">{{ product.price | money }}</span>
+      </div>
+    </div>
+  </a>
+
+  <form action="{{ routes.cart_add_url }}" method="post" class="product-card-form">
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <button 
+      type="submit" 
+      class="btn-add-to-cart"
+      {% unless product.available %}disabled{% endunless %}
+    >
+      {% if product.available %}
+        <span>Ajouter au panier</span>
+        <span class="icon">+</span>
+      {% else %}
+        Rupture
+      {% endif %}
+    </button>
+  </form>
+</div>
+
+<style>
+  .product-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light);
+    transform: translateY(-4px);
+  }
+
+  .product-card-image {
+    position: relative;
+    padding-top: 110%; /* Taller image for premium feel */
+    background: var(--color-secondary);
+    overflow: hidden;
+  }
+
+  .product-card-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+  }
+
+  .product-card:hover .product-card-image img:first-child {
+    transform: scale(1.05);
+  }
+
+  .badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(4px);
+  }
+
+  .badge-sale {
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+  }
+
+  .badge-new {
+    background: rgba(44, 95, 45, 0.9);
+    color: white;
+  }
+
+  .product-card-info {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .product-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .product-card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .price-current {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .price-compare {
+    font-size: 0.9rem;
+    text-decoration: line-through;
+    color: var(--color-text-light);
+  }
+
+  .product-card-form {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .btn-add-to-cart {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-add-to-cart:hover:not(:disabled) {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+
+  .btn-add-to-cart:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--color-secondary);
+  }
+
+  .btn-add-to-cart .icon {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+</style>
+

@@ -1,0 +1,66 @@
+{% comment %}
+  Section Avis clients pour la fiche produit
+  Intégration avec Loox ou Judge.me
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Product Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Avis clients"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Reviews"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="product-reviews-section">
+  <div class="container">
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+    
+    <!-- Intégration Loox -->
+    {% if shop.metafields.loox %}
+      <div class="loox-reviews" data-product-id="{{ product.id }}"></div>
+    {% endif %}
+
+    <!-- Intégration Judge.me -->
+    {% if shop.metafields.judgeme %}
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-id="{{ product.id }}">
+        {{ product.metafields.judgeme.widget }}
+      </div>
+    {% endif %}
+
+    <!-- Fallback : Avis manuels -->
+    <div class="reviews-fallback">
+      <p class="no-reviews">Soyez le premier à laisser un avis sur ce produit !</p>
+      <a href="#review-form" class="btn-primary">Laisser un avis</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-reviews-section {
+    padding: 4rem 0;
+    background: var(--color-secondary);
+  }
+
+  .reviews-fallback {
+    text-align: center;
+    padding: 3rem 0;
+  }
+
+  .no-reviews {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+  }
+</style>
+

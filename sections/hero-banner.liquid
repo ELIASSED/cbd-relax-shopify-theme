@@ -1,0 +1,192 @@
+{% comment %}
+  Section Hero Banner pour la page d'accueil
+  Supporte vidéo ou image de fond avec CTA
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Découvrez les bienfaits du CBD"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "Des produits naturels à base de chanvre de qualité premium"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texte du bouton",
+      "default": "Découvrir nos produits"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Image de fond"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "URL vidéo (optionnel)",
+      "accept": ["youtube", "vimeo"]
+    },
+    {
+      "type": "checkbox",
+      "id": "use_video",
+      "label": "Utiliser une vidéo",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="hero-banner">
+  {% if section.settings.use_video and section.settings.video_url != blank %}
+    <div class="hero-video">
+      <div class="hero-video-wrapper">
+        {% if section.settings.video_url contains 'youtube' %}
+          <iframe 
+            src="{{ section.settings.video_url | replace: 'watch?v=', 'embed/' }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ section.settings.video_url | split: 'v=' | last | split: '&' | first }}"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        {% elsif section.settings.video_url contains 'vimeo' %}
+          <iframe 
+            src="{{ section.settings.video_url | replace: 'vimeo.com/', 'player.vimeo.com/video/' }}?autoplay=1&mute=1&loop=1&background=1"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        {% endif %}
+      </div>
+      <div class="hero-overlay"></div>
+    </div>
+  {% elsif section.settings.background_image != blank %}
+    <div class="hero-image">
+      <img 
+        src="{{ section.settings.background_image | img_url: '2000x' }}" 
+        alt="{{ section.settings.title }}"
+        loading="eager"
+      >
+      <div class="hero-overlay"></div>
+    </div>
+  {% else %}
+    <div class="hero-overlay"></div>
+  {% endif %}
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-text">
+        <h1 class="hero-title">{{ section.settings.title }}</h1>
+        <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
+        {% if section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="btn-primary btn-hero">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-banner {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #2d5a3d 100%);
+  }
+
+  .hero-image img,
+  .hero-video-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-text {
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-family: var(--font-heading);
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+  }
+
+  .btn-hero {
+    font-size: 1.1rem;
+    padding: 1rem 2.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero-banner {
+      height: 60vh;
+      min-height: 400px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+  }
+</style>
+

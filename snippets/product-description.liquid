@@ -1,0 +1,42 @@
+{% comment %}
+  Description détaillée du produit
+{% endcomment %}
+
+{% if product.description != blank %}
+  <div class="product-description">
+    <h3>Description</h3>
+    <div class="description-content">
+      {{ product.description }}
+    </div>
+  </div>
+{% endif %}
+
+<style>
+  .product-description {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .product-description h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+
+  .description-content {
+    line-height: 1.8;
+    color: #666;
+  }
+
+  .description-content ul,
+  .description-content ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .description-content li {
+    margin-bottom: 0.5rem;
+  }
+</style>
+

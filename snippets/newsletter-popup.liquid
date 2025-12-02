@@ -1,0 +1,244 @@
+{% comment %}
+  Pop-up newsletter intelligent
+  Apparaît après un délai ou au scroll
+{% endcomment %}
+
+<div class="newsletter-popup" id="newsletter-popup">
+  <div class="popup-overlay"></div>
+  <div class="popup-content">
+    <button class="popup-close" aria-label="Fermer">×</button>
+    
+    <div class="popup-body">
+      {% if settings.popup_title != blank %}
+        <h2 class="popup-title">{{ settings.popup_title }}</h2>
+      {% else %}
+        <h2 class="popup-title">Rejoignez-nous et économisez 10%</h2>
+      {% endif %}
+
+      {% if settings.popup_text != blank %}
+        <div class="popup-text">
+          {{ settings.popup_text }}
+        </div>
+      {% else %}
+        <p class="popup-text">Inscrivez-vous à notre newsletter et obtenez 10% de réduction sur votre première commande.</p>
+      {% endif %}
+
+      <form class="popup-form" id="newsletter-form">
+        <input 
+          type="email" 
+          placeholder="Votre adresse email" 
+          class="popup-input"
+          required
+          name="email"
+        >
+        <button type="submit" class="btn-primary">Je m'inscris</button>
+      </form>
+
+      <p class="popup-privacy">
+        En vous inscrivant, vous acceptez notre 
+        <a href="/pages/privacy">politique de confidentialité</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .newsletter-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .newsletter-popup.active {
+    display: flex;
+  }
+
+  .popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  .popup-content {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: popupSlideIn 0.3s ease-out;
+  }
+
+  @keyframes popupSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .popup-close:hover {
+    color: var(--color-text);
+  }
+
+  .popup-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    text-align: center;
+  }
+
+  .popup-text {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .popup-input {
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+
+  .popup-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .popup-privacy {
+    font-size: 0.85rem;
+    color: #999;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .popup-privacy a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .popup-content {
+      padding: 2rem 1.5rem;
+    }
+
+    .popup-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const popup = document.getElementById('newsletter-popup');
+    const closeBtn = popup.querySelector('.popup-close');
+    const overlay = popup.querySelector('.popup-overlay');
+    const form = document.getElementById('newsletter-form');
+    
+    // Vérifier si l'utilisateur a déjà fermé le popup
+    const popupClosed = localStorage.getItem('newsletter-popup-closed');
+    const popupDelay = {{ settings.popup_delay | default: 10 }} * 1000;
+
+    function showPopup() {
+      if (!popupClosed) {
+        popup.classList.add('active');
+      }
+    }
+
+    function hidePopup() {
+      popup.classList.remove('active');
+      localStorage.setItem('newsletter-popup-closed', 'true');
+    }
+
+    // Afficher après délai
+    setTimeout(showPopup, popupDelay);
+
+    // Afficher au scroll (après 50% de la page)
+    let scrollTriggered = false;
+    window.addEventListener('scroll', function() {
+      if (!scrollTriggered && window.scrollY > window.innerHeight * 0.5) {
+        showPopup();
+        scrollTriggered = true;
+      }
+    });
+
+    // Fermer le popup
+    if (closeBtn) {
+      closeBtn.addEventListener('click', hidePopup);
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', hidePopup);
+    }
+
+    // Soumission du formulaire
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const email = form.querySelector('input[name="email"]').value;
+        
+        // Ici, intégrer avec Klaviyo ou votre service d'email marketing
+        // Exemple avec fetch API
+        try {
+          // Remplacez par votre endpoint Klaviyo ou Shopify
+          const response = await fetch('/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email: email,
+              form_type: 'newsletter'
+            })
+          });
+
+          if (response.ok) {
+            alert('Merci pour votre inscription ! Un code de réduction vous a été envoyé par email.');
+            hidePopup();
+          }
+        } catch (error) {
+          console.error('Erreur:', error);
+          alert('Une erreur est survenue. Veuillez réessayer.');
+        }
+      });
+    }
+  });
+</script>
+

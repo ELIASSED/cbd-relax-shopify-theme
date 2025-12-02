@@ -1,0 +1,66 @@
+{% comment %}
+  Meta tags pour le SEO
+{% endcomment %}
+
+{% if template.name == 'product' %}
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{{ product.title | escape }}">
+  <meta property="og:description" content="{{ product.description | strip_html | truncate: 200 | escape }}">
+  {% if product.featured_image %}
+    <meta property="og:image" content="{{ product.featured_image | img_url: '1200x630' }}">
+  {% endif %}
+  <meta property="product:price:amount" content="{{ product.price | money_without_currency }}">
+  <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
+{% elsif template.name == 'article' %}
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ article.title | escape }}">
+  <meta property="og:description" content="{{ article.excerpt | strip_html | truncate: 200 | escape }}">
+  {% if article.image %}
+    <meta property="og:image" content="{{ article.image | img_url: '1200x630' }}">
+  {% endif %}
+{% else %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  {% if page_description %}
+    <meta property="og:description" content="{{ page_description | escape }}">
+  {% endif %}
+{% endif %}
+
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:site_name" content="{{ shop.name }}">
+
+{% if template.name == 'product' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "{{ product.title | escape }}",
+    "image": [
+      {% for image in product.images limit: 5 %}
+        "{{ image | img_url: '800x' }}"{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "description": "{{ product.description | strip_html | truncate: 500 | escape }}",
+    "sku": "{{ product.selected_or_first_available_variant.sku }}",
+    "brand": {
+      "@type": "Brand",
+      "name": "{{ shop.name }}"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "{{ shop.url }}{{ product.url }}",
+      "priceCurrency": "{{ cart.currency.iso_code }}",
+      "price": "{{ product.price | money_without_currency }}",
+      "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+    }
+    {% if product.metafields.reviews.rating.value != blank %}
+    ,"aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{ product.metafields.reviews.rating.value }}",
+      "reviewCount": "{{ product.metafields.reviews.rating_count.value | default: 0 }}"
+    }
+    {% endif %}
+  }
+  </script>
+{% endif %}
+

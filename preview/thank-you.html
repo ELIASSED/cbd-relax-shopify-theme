@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande confirmée - CBD Relax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/cart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342'
+                    },
+                    fontFamily: {
+                        heading: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-anthracite bg-offwhite">
+    <!-- Trust Bar -->
+    <div class="bg-darkgreen text-white py-2 text-center text-xs md:text-sm font-semibold">
+        <div class="container mx-auto px-4">
+            <span>🚚 Livraison point relais offerte dès 60€</span>
+            <span class="hidden md:inline-block mx-4">|</span>
+            <span class="hidden md:inline-block">✅ 1g d'échantillon dans chaque commande !</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-sage">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2 hover:opacity-80 transition duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading text-2xl md:text-3xl font-bold text-darkgreen">CBD Relax</span>
+                </a>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg" style="display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thank You Page -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="bg-white rounded-2xl p-12 shadow-xl">
+                <div class="w-24 h-24 bg-gradient-to-br from-sage to-lightgreen rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-check text-white text-4xl"></i>
+                </div>
+                
+                <h1 class="font-heading text-4xl font-bold text-darkgreen mb-4">Commande confirmée !</h1>
+                <p class="text-xl text-gray-600 mb-8">Merci pour votre achat. Votre commande a été enregistrée avec succès.</p>
+                
+                <div class="bg-sage/10 rounded-xl p-6 mb-8">
+                    <p class="text-gray-700 mb-2">
+                        <i class="fas fa-envelope text-sage mr-2"></i>
+                        Un email de confirmation vous a été envoyé avec les détails de votre commande.
+                    </p>
+                    <p class="text-gray-700">
+                        <i class="fas fa-truck text-sage mr-2"></i>
+                        Vous recevrez un email de suivi dès que votre colis sera expédié.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/account" class="inline-block bg-gradient-to-r from-sage to-lightgreen hover:from-lightgreen hover:to-sage text-white font-heading font-bold px-8 py-4 rounded-xl transition duration-300 shadow-lg transform hover:scale-105">
+                        <i class="fas fa-user mr-2"></i>Voir mon compte
+                    </a>
+                    <a href="/collection" class="inline-block bg-white border-2 border-sage text-darkgreen font-heading font-bold px-8 py-4 rounded-xl transition duration-300 hover:bg-sage/10">
+                        <i class="fas fa-shopping-bag mr-2"></i>Continuer mes achats
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-anthracite text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2024 CBD Relax. Tous droits réservés. Produits CBD conformes à la législation française (THC < 0,3%).
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Update cart counter
+        if (typeof cartManager !== 'undefined') {
+            cartManager.updateCartUI();
+        }
+    </script>
+</body>
+</html>
+

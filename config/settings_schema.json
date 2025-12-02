@@ -1,0 +1,140 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "CBD Relax",
+    "theme_version": "1.0.0",
+    "theme_author": "CBD Relax Team",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Couleur principale",
+        "default": "#4A7C59"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Couleur secondaire",
+        "default": "#F8F8F8"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Couleur accent",
+        "default": "#D2B48C"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Couleur du texte",
+        "default": "#333333"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Police des titres",
+        "default": "neue_haas_grotesk_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Police du texte",
+        "default": "inter_n4"
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "text",
+        "id": "logo_width",
+        "label": "Largeur du logo (px)",
+        "default": "150"
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "footer_text",
+        "label": "Texte du footer",
+        "default": "<p>CBD Relax - Produits à base de chanvre de qualité</p>"
+      },
+      {
+        "type": "url",
+        "id": "facebook_url",
+        "label": "URL Facebook"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "URL Instagram"
+      }
+    ]
+  },
+  {
+    "name": "Trust Bar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_trust_bar",
+        "label": "Afficher la barre de confiance",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "trust_bar_text",
+        "label": "Texte de la barre de confiance",
+        "default": "Livraison gratuite dès 50€ | Paiement sécurisé | Satisfait ou remboursé"
+      }
+    ]
+  },
+  {
+    "name": "Newsletter Popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_popup",
+        "label": "Afficher le pop-up newsletter",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "popup_title",
+        "label": "Titre du pop-up",
+        "default": "Rejoignez-nous et économisez 10%"
+      },
+      {
+        "type": "richtext",
+        "id": "popup_text",
+        "label": "Texte du pop-up",
+        "default": "<p>Inscrivez-vous à notre newsletter et obtenez 10% de réduction sur votre première commande.</p>"
+      },
+      {
+        "type": "number",
+        "id": "popup_delay",
+        "label": "Délai d'affichage (secondes)",
+        "default": 10
+      }
+    ]
+  }
+]
+

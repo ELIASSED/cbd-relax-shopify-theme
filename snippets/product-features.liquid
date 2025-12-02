@@ -1,0 +1,64 @@
+{% comment %}
+  Caractéristiques du produit (taux CBD, origine, etc.)
+{% endcomment %}
+
+<div class="product-features">
+  <h3>Caractéristiques</h3>
+  <ul class="features-list">
+    {% if product.metafields.custom.cbd_rate != blank %}
+      <li>
+        <strong>Taux de CBD :</strong> {{ product.metafields.custom.cbd_rate }}
+      </li>
+    {% endif %}
+    {% if product.metafields.custom.origin != blank %}
+      <li>
+        <strong>Origine :</strong> {{ product.metafields.custom.origin }}
+      </li>
+    {% endif %}
+    {% if product.metafields.custom.extraction_method != blank %}
+      <li>
+        <strong>Méthode d'extraction :</strong> {{ product.metafields.custom.extraction_method }}
+      </li>
+    {% endif %}
+    {% if product.metafields.custom.thc_rate != blank %}
+      <li>
+        <strong>Taux de THC :</strong> {{ product.metafields.custom.thc_rate }} (< 0.3%)
+      </li>
+    {% endif %}
+  </ul>
+</div>
+
+<style>
+  .product-features {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--color-secondary);
+    border-radius: 8px;
+  }
+
+  .product-features h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .features-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .features-list li:last-child {
+    border-bottom: none;
+  }
+
+  .features-list strong {
+    color: var(--color-text);
+  }
+</style>
+

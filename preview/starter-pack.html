@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starter Packs - CBD Relax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/cart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#9BBF8A',
+                        darkgreen: '#2D5016',
+                        offwhite: '#FAFAF8',
+                        beige: '#E9DDC7',
+                        anthracite: '#1A1A1A',
+                        gold: '#FF8C00',
+                        orange: '#FF6B35',
+                        lightgreen: '#7CB342',
+                        darkorange: '#E65100'
+                    },
+                    fontFamily: {
+                        heading: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body text-anthracite bg-offwhite">
+    <!-- Trust Bar -->
+    <div class="bg-darkgreen text-white py-2 text-center text-xs md:text-sm font-semibold">
+        <div class="container mx-auto px-4">
+            <span>🚚 Livraison point relais offerte dès 60€</span>
+            <span class="hidden md:inline-block mx-4">|</span>
+            <span class="hidden md:inline-block">✅ 1g d'échantillon dans chaque commande !</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-sage">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2 hover:opacity-80 transition duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sage via-lightgreen to-darkgreen rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading text-2xl md:text-3xl font-bold text-darkgreen">CBD Relax</span>
+                </a>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <a href="/cart" class="relative text-anthracite hover:text-sage transition duration-300 transform hover:scale-110">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gradient-to-r from-orange to-gold text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4 py-3">
+            <nav class="text-sm">
+                <a href="/" class="text-gray-600 hover:text-darkgreen">ACCUEIL</a>
+                <span class="mx-2 text-gray-400">></span>
+                <span class="text-darkgreen font-semibold">STARTER PACKS</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Starter Packs Section -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-darkgreen mb-4">
+                📦 Starter Packs
+            </h1>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                Découvrez nos packs composés de produits sélectionnés à prix avantageux. 
+                Parfait pour débuter ou faire des économies !
+            </p>
+        </div>
+
+        <!-- Packs Grid -->
+        <div id="starter-packs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Packs chargés dynamiquement -->
+            <div class="col-span-full text-center py-12">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-sage mx-auto"></div>
+                <p class="mt-4 text-gray-600">Chargement des packs...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-anthracite text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© 2024 CBD Relax. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let allPacks = [];
+
+        function formatPrice(price) {
+            return price.toFixed(2).replace('.', ',') + '€';
+        }
+
+        // Charger les starter packs
+        async function loadStarterPacks() {
+            try {
+                const response = await fetch('/api/starter-packs');
+                allPacks = await response.json();
+                renderStarterPacks();
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Rendre les starter packs
+        function renderStarterPacks() {
+            const container = document.getElementById('starter-packs-container');
+            
+            container.innerHTML = allPacks.map(pack => {
+                const savingsPercent = Math.round(((pack.originalPrice - pack.price) / pack.originalPrice) * 100);
+                
+                return `
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2" style="border: 2px solid ${pack.colors.primary}20;">
+                        <!-- Image du pack -->
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="${pack.image}" alt="${pack.title}" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-gradient-to-r from-orange to-gold text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                                -${pack.discount}%
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                                <h3 class="font-heading text-xl font-bold text-white">${pack.title}</h3>
+                                <p class="text-white/90 text-sm mt-1">${pack.subtitle}</p>
+                            </div>
+                        </div>
+
+                        <!-- Contenu du pack -->
+                        <div class="p-6">
+                            <!-- Description -->
+                            <p class="text-gray-700 mb-4 text-sm">${pack.description}</p>
+
+                            <!-- Produits inclus -->
+                            <div class="mb-4">
+                                <h4 class="font-heading font-semibold text-darkgreen mb-2">Produits inclus :</h4>
+                                <div class="space-y-2">
+                                    ${pack.products.map(product => `
+                                        <div class="flex items-center gap-2 text-sm text-gray-600">
+                                            <i class="fas fa-check-circle text-sage"></i>
+                                            <span>${product.quantity}${product.category === 'huiles' || product.category === 'bonbons' || product.category === 'vapes' ? ' unité' : 'G'} - ${product.title}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${pack.tags.map(tag => `
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold text-white" style="background: ${pack.colors.secondary};">
+                                        ${tag}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Bénéfices -->
+                            <div class="mb-4">
+                                <ul class="space-y-1">
+                                    ${pack.benefits.map(benefit => `
+                                        <li class="flex items-center gap-2 text-sm text-gray-700">
+                                            <i class="fas fa-star text-gold text-xs"></i>
+                                            <span>${benefit}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <!-- Prix -->
+                            <div class="border-t-2 border-gray-200 pt-4 mt-4">
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <span class="text-gray-500 line-through text-sm">${formatPrice(pack.originalPrice)}</span>
+                                    <div class="text-right">
+                                        <span class="text-xs text-gray-500">Économisez</span>
+                                        <span class="font-heading text-2xl font-bold ml-2" style="color: ${pack.colors.primary};">
+                                            ${formatPrice(pack.price)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-600 text-center">
+                                    Économie de ${formatPrice(pack.savings)} (${pack.discount}%)
+                                </p>
+                            </div>
+
+                            <!-- Bouton Ajouter au panier -->
+                            <button onclick="addPackToCart('${pack.slug}')" 
+                                    class="w-full mt-4 text-white font-heading font-bold py-4 px-6 rounded-xl transition duration-300 shadow-lg transform hover:scale-105"
+                                    style="background: linear-gradient(135deg, ${pack.colors.primary} 0%, ${pack.colors.secondary} 100%);">
+                                <i class="fas fa-shopping-cart mr-2"></i>
+                                AJOUTER AU PANIER
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Ajouter un pack au panier
+        async function addPackToCart(packSlug) {
+            try {
+                const response = await fetch(`/api/starter-packs/${packSlug}`);
+                const pack = await response.json();
+                
+                // Ajouter chaque produit du pack au panier
+                pack.products.forEach(product => {
+                    // Simuler l'ajout au panier
+                    // Dans un vrai système Shopify, vous utiliseriez l'API Shopify
+                    if (typeof cartManager !== 'undefined') {
+                        const productData = {
+                            id: product.id,
+                            title: product.title,
+                            price: product.price,
+                            image: product.image,
+                            slug: product.title.toLowerCase().replace(/\s+/g, '-'),
+                            category: product.category
+                        };
+                        
+                        // Ajouter la quantité de fois nécessaire
+                        for (let i = 0; i < product.quantity; i++) {
+                            cartManager.addToCart(productData, null, 1);
+                        }
+                    }
+                });
+                
+                // Notification
+                alert(`Pack "${pack.title}" ajouté au panier !\nÉconomie réalisée : ${formatPrice(pack.savings)}`);
+                
+                // Mettre à jour le compteur
+                if (typeof cartManager !== 'undefined') {
+                    cartManager.updateCartUI();
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de l\'ajout du pack au panier');
+            }
+        }
+
+        // Mettre à jour le compteur de panier
+        function updateCartCounter() {
+            if (typeof cartManager !== 'undefined') {
+                cartManager.updateCartUI();
+            }
+        }
+
+        // Initialisation
+        loadStarterPacks();
+        updateCartCounter();
+        
+        // Écouter les changements de panier
+        window.addEventListener('storage', updateCartCounter);
+    </script>
+</body>
+</html>
+

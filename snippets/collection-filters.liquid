@@ -1,0 +1,134 @@
+{% comment %}
+  Filtres Collection - Style Minimaliste
+{% endcomment %}
+
+<div class="collection-filters-wrapper">
+  <div class="flex items-center justify-between mb-6">
+    <h3 class="text-lg font-bold text-primary">Filtres</h3>
+    <button type="button" class="text-sm text-muted hover:text-primary underline" onclick="document.getElementById('collection-filters').reset()">
+      Réinitialiser
+    </button>
+  </div>
+
+  <form class="filters-form flex flex-col gap-6" id="collection-filters">
+    <!-- Filtre par type -->
+    {% if collection.all_types.size > 0 %}
+      <div class="filter-group">
+        <h4 class="text-sm font-bold mb-3 uppercase tracking-wider text-text-light">Type</h4>
+        <div class="flex flex-col gap-2">
+          {% for type in collection.all_types %}
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <div class="relative flex items-center">
+                <input 
+                  type="checkbox" 
+                  name="filter_type" 
+                  value="{{ type }}"
+                  class="peer h-4 w-4 cursor-pointer appearance-none rounded border border-gray-300 checked:border-primary checked:bg-primary transition-all"
+                  {% if current_tags contains type %}checked{% endif %}
+                >
+                <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 text-white opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="3.5 6 5 8 8.5 3.5"></polyline>
+                </svg>
+              </div>
+              <span class="text-sm text-text group-hover:text-primary transition-colors">{{ type }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Filtre par taux de CBD -->
+    <div class="filter-group">
+      <h4 class="text-sm font-bold mb-3 uppercase tracking-wider text-text-light">Taux de CBD</h4>
+      <div class="flex flex-col gap-2">
+        {% assign cbd_levels = "5% et moins,5% - 10%,10% - 20%,20% et plus" | split: ',' %}
+        {% assign cbd_values = "5,10,20,30" | split: ',' %}
+        
+        {% for level in cbd_levels %}
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <div class="relative flex items-center">
+              <input type="checkbox" name="filter_cbd" value="{{ cbd_values[forloop.index0] }}" class="peer h-4 w-4 cursor-pointer appearance-none rounded border border-gray-300 checked:border-primary checked:bg-primary transition-all">
+              <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 text-white opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="3.5 6 5 8 8.5 3.5"></polyline>
+              </svg>
+            </div>
+            <span class="text-sm text-text group-hover:text-primary transition-colors">{{ level }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Filtre par prix -->
+    <div class="filter-group">
+      <h4 class="text-sm font-bold mb-3 uppercase tracking-wider text-text-light">Prix</h4>
+      <div class="px-2">
+        <div class="flex items-center justify-between mb-4 text-sm font-bold text-primary">
+          <span id="price-min-display">0€</span>
+          <span id="price-max-display">200€</span>
+        </div>
+        <div class="relative h-1 bg-gray-200 rounded-full mb-4">
+          <div class="absolute h-full bg-primary rounded-full left-0 right-0" id="price-track"></div>
+          <input type="range" id="price-min" min="0" max="200" value="0" class="absolute w-full h-1 opacity-0 cursor-pointer z-10">
+          <input type="range" id="price-max" min="0" max="200" value="200" class="absolute w-full h-1 opacity-0 cursor-pointer z-10">
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition-colors shadow-md hover:shadow-lg">
+      Appliquer
+    </button>
+  </form>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const priceMin = document.getElementById('price-min');
+    const priceMax = document.getElementById('price-max');
+    const priceMinDisplay = document.getElementById('price-min-display');
+    const priceMaxDisplay = document.getElementById('price-max-display');
+
+    function updatePriceDisplay() {
+      if(priceMin && priceMax) {
+        priceMinDisplay.textContent = priceMin.value + '€';
+        priceMaxDisplay.textContent = priceMax.value + '€';
+      }
+    }
+
+    if (priceMin && priceMax) {
+      priceMin.addEventListener('input', updatePriceDisplay);
+      priceMax.addEventListener('input', updatePriceDisplay);
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('collection-filters');
+    const priceMin = document.getElementById('price-min');
+    const priceMax = document.getElementById('price-max');
+    const priceMinDisplay = document.getElementById('price-min-display');
+    const priceMaxDisplay = document.getElementById('price-max-display');
+
+    // Mise à jour de l'affichage des prix
+    if (priceMin && priceMax) {
+      priceMin.addEventListener('input', function() {
+        priceMinDisplay.textContent = this.value + '€';
+      });
+
+      priceMax.addEventListener('input', function() {
+        priceMaxDisplay.textContent = this.value + '€';
+      });
+    }
+
+    // Application des filtres
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Ici, vous pouvez implémenter la logique de filtrage
+        // via AJAX ou en redirigeant avec les paramètres de filtre
+        console.log('Filtres appliqués');
+      });
+    }
+  });
+</script>
+
