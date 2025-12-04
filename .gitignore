@@ -1,6 +1,37 @@
+# Dépendances
 node_modules/
+package-lock.json
+
+# Fichiers système
 .DS_Store
+Thumbs.db
 *.log
+._*
+
+# Environnement
 .env
 .shopify/
+
+# Archives et builds
+*.zip
+*.tar.gz
+*.tar
+cbd_relax_theme.zip
+cbd_relax_theme/
+cbd_relax_theme*/
+
+# Dossiers temporaires
+theme_temp_*/
+theme_final*/
+*.tmp
+
+# Fichiers de développement local
+preview/
+data/
+server.js
+
+# Scripts d'optimisation temporaires (garder les principaux)
+# optimize-theme.sh gardé
+# build-theme.sh gardé
+# create-shopify-zip.sh gardé
 

@@ -1,0 +1,44 @@
+# Fichiers à ignorer lors de l'upload sur Shopify
+
+# Développement local
+preview/
+data/
+node_modules/
+*.sh
+server.js
+package.json
+package-lock.json
+
+# Documentation
+*.md
+README.md
+DEVELOPMENT.md
+QUICKSTART.md
+QUICKSTART_PAIEMENTS.md
+LOCALHOST.md
+SHOPIFY_*.md
+COULEURS.md
+FONTS.md
+
+# Archives
+*.zip
+*.tar.gz
+*.tar
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.log
+.cache/
+__MACOSX/
+
+# Git
+.git/
+.gitignore
+
+# Scripts d'optimisation
+optimize-project.sh
+optimize-theme.sh
+create-shopify-theme.sh
+start-dev.sh
+
